@@ -18,8 +18,23 @@ jobs:
         env:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
           NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+          NETLIFY_BUILD_HOOK_URL: ${{ secrets.NETLIFY_BUILD_HOOK_URL }}
           COMMIT_SHA: ${{ github.sha }}
         run: |
+          if [ -n "$NETLIFY_BUILD_HOOK_URL" ]; then
+            curl --fail-with-body --silent --show-error \
+              -X POST \
+              -H 'Content-Type: application/json' \
+              -d '{}' \
+              "$NETLIFY_BUILD_HOOK_URL"
+            exit 0
+          fi
+
+          if [ -z "$NETLIFY_AUTH_TOKEN" ] || [ -z "$NETLIFY_SITE_ID" ]; then
+            echo "::error::Netlify credentials are missing. Set NETLIFY_BUILD_HOOK_URL, or both NETLIFY_AUTH_TOKEN and NETLIFY_SITE_ID, in the repository's Actions secrets."
+            exit 1
+          fi
+
           curl --fail-with-body --silent --show-error \
             -X POST \
             -H "Authorization: Bearer $NETLIFY_AUTH_TOKEN" \

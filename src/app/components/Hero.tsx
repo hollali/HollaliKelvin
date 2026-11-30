@@ -2,6 +2,14 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import dynamic from "next/dynamic";
+import SceneErrorBoundary from "./three/SceneErrorBoundary";
+import { useSceneEnabled } from "./three/useSceneEnabled";
+
+const DesktopScene = dynamic(() => import("./three/DesktopScene"), {
+  ssr: false,
+  loading: () => null,
+});
 import { FaGithub, FaLinkedin, FaTwitter } from "react-icons/fa";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
@@ -82,6 +90,7 @@ function useTypewriter(
 }
 
 export default function Hero() {
+  const sceneEnabled = useSceneEnabled();
   const typedRole = useTypewriter(roles);
   const [visibleBootLines, setVisibleBootLines] = useState(0);
   const [bootComplete, setBootComplete] = useState<boolean>(() => {
@@ -125,6 +134,14 @@ export default function Hero() {
           }}
         />
       </div>
+
+      {sceneEnabled && bootComplete && (
+        <div aria-hidden className="pointer-events-none absolute inset-0 z-0 opacity-40">
+          <SceneErrorBoundary>
+            <DesktopScene />
+          </SceneErrorBoundary>
+        </div>
+      )}
 
       <AnimatePresence>
         {!bootComplete && (

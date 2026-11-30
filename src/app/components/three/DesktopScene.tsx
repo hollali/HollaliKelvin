@@ -1,0 +1,113 @@
+"use client";
+
+import { Suspense, useRef } from "react";
+import { Canvas, useFrame } from "@react-three/fiber";
+import { Float, useGLTF, useTexture } from "@react-three/drei";
+import type { Group, Material, Mesh } from "three";
+
+function HackerRoom() {
+  const { nodes, materials } = useGLTF("/3d/hacker-room.glb") as unknown as {
+    nodes: Record<string, Mesh>;
+    materials: Record<string, Material>;
+  };
+  const screenTexture = useTexture("/3d/screen.webp");
+  const monitorTexture = useTexture("/3d/monitor.webp");
+  const group = useRef<Group>(null);
+
+  useFrame((_, delta) => {
+    if (group.current) group.current.rotation.y += delta * 0.02;
+  });
+
+  return (
+    <Float speed={1.2} rotationIntensity={0.12} floatIntensity={0.3}>
+      <group
+        ref={group}
+        position={[0, -5.5, 0]}
+        rotation={[0.1, -Math.PI, 0]}
+        scale={0.065}
+        dispose={null}
+      >
+        <mesh
+          geometry={nodes.screen_screens_0.geometry}
+          material={materials.screens}
+        >
+          <meshBasicMaterial map={screenTexture} toneMapped={false} />
+        </mesh>
+        <mesh
+          geometry={nodes.screen_glass_glass_0.geometry}
+          material={materials.glass}
+        />
+        <mesh
+          geometry={nodes.table_table_mat_0_1.geometry}
+          material={materials.table_mat}
+        />
+        <mesh
+          geometry={nodes.table_table_mat_0_2.geometry}
+          material={materials.computer_mat}
+        >
+          <meshBasicMaterial map={monitorTexture} toneMapped={false} />
+        </mesh>
+        <mesh
+          geometry={nodes.table_table_mat_0_3.geometry}
+          material={materials.server_mat}
+        />
+        <mesh
+          geometry={nodes.table_table_mat_0_4.geometry}
+          material={materials.vhsPlayer_mat}
+        />
+        <mesh
+          geometry={nodes.table_table_mat_0_5.geometry}
+          material={materials.stand_mat}
+        />
+        <mesh
+          geometry={nodes.table_table_mat_0_6.geometry}
+          material={materials.mat_mat}
+        />
+        <mesh
+          geometry={nodes.table_table_mat_0_7.geometry}
+          material={materials.arm_mat}
+        />
+        <mesh
+          geometry={nodes.table_table_mat_0_8.geometry}
+          material={materials.tv_mat}
+        >
+          <meshBasicMaterial map={monitorTexture} toneMapped={false} />
+        </mesh>
+        <mesh
+          geometry={nodes.table_table_mat_0_9.geometry}
+          material={materials.cables_mat}
+        />
+        <mesh
+          geometry={nodes.table_table_mat_0_10.geometry}
+          material={materials.props_mat}
+        />
+        <mesh
+          geometry={nodes.table_table_mat_0_11.geometry}
+          material={materials.ground_mat}
+        />
+        <mesh
+          geometry={nodes.table_table_mat_0_12.geometry}
+          material={materials.key_mat}
+        />
+      </group>
+    </Float>
+  );
+}
+
+export default function DesktopScene() {
+  return (
+    <Canvas
+      camera={{ position: [0, 0, 20], fov: 45 }}
+      dpr={[1, 1.5]}
+      gl={{ antialias: false, powerPreference: "low-power" }}
+    >
+      <ambientLight intensity={1.2} />
+      <directionalLight position={[10, 10, 10]} intensity={0.6} />
+      <Suspense fallback={null}>
+        <HackerRoom />
+      </Suspense>
+    </Canvas>
+  );
+}
+
+useGLTF.preload("/3d/hacker-room.glb");

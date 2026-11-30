@@ -2,6 +2,14 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
+import SceneErrorBoundary from "../components/three/SceneErrorBoundary";
+import { useSceneEnabled } from "../components/three/useSceneEnabled";
+
+const GlobeScene = dynamic(() => import("../components/three/GlobeScene"), {
+  ssr: false,
+  loading: () => null,
+});
 import { motion } from "framer-motion";
 import {
   FaCode,
@@ -123,6 +131,7 @@ const quickStats = [
 ];
 
 export default function AboutClient() {
+  const sceneEnabled = useSceneEnabled();
   const [active, setActive] = useState("overview");
 
   useEffect(() => {
@@ -212,6 +221,38 @@ export default function AboutClient() {
               </pre>
             </div>
           </motion.div>
+        </div>
+      </section>
+
+      <section className="relative z-10 max-w-6xl mx-auto px-4 pb-10">
+        <div className="terminal-card grid gap-5 p-5! md:grid-cols-[320px_1fr] md:items-center">
+          <div className="relative h-[260px] w-full">
+            {sceneEnabled ? (
+              <SceneErrorBoundary
+                fallback={
+                  <p className="text-xs text-[#666]">$ ./globe --error (WebGL unavailable)</p>
+                }
+              >
+                <GlobeScene />
+              </SceneErrorBoundary>
+            ) : (
+              <div className="flex h-full items-center justify-center text-xs text-[#666]">
+                $ ./globe --offline
+              </div>
+            )}
+          </div>
+          <div>
+            <p className="text-xs mb-2" style={{ color: "var(--terminal-accent)" }}>
+              $ locate --globe
+            </p>
+            <h2 className="text-lg md:text-xl font-bold text-[#e0e0e0] mb-2">
+              Based in Accra, working everywhere
+            </h2>
+            <p className="text-xs md:text-sm text-[#999] leading-relaxed">
+              Remote-first and timezone-flexible. The globe marks home and the
+              routes to the teams and clients I collaborate with.
+            </p>
+          </div>
         </div>
       </section>
 

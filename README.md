@@ -220,8 +220,12 @@ Pushes to `main` trigger a Netlify production build through the Netlify API in `
 
 One-time setup:
 
-1. Connect the GitHub repository to the Netlify site so API-triggered builds have a Git source.
-2. Add `NETLIFY_AUTH_TOKEN` and `NETLIFY_SITE_ID` as GitHub repository secrets.
+1. Connect the GitHub repository to the Netlify site so triggered builds have a Git source.
+2. In **GitHub → Settings → Secrets and variables → Actions**, add either:
+   - `NETLIFY_BUILD_HOOK_URL` — a Netlify build hook URL (simplest), **or**
+   - both `NETLIFY_AUTH_TOKEN` (personal access token) and `NETLIFY_SITE_ID` (project ID).
+   
+   The workflow fails with an explicit error if none are set.
 3. Set these environment variables in Netlify (**Site configuration → Environment variables**):
    - `NEXT_PUBLIC_SANITY_PROJECT_ID`
    - `NEXT_PUBLIC_SANITY_DATASET`

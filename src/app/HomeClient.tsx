@@ -2,6 +2,7 @@ import Hero from './components/Hero'
 import Projects from './components/Projects'
 import Blogs from './components/Blogs'
 import Newsletter from './components/Newsletter'
+import ProjectScreenShowcase from './components/three/ProjectScreenShowcase'
 import type { Project, Blog } from '@/types'
 
 interface HomeClientProps {
@@ -14,6 +15,7 @@ export default function HomeClient({ projects, blogs }: HomeClientProps) {
     <main>
       <Hero />
       <Projects initial={projects} />
+      <ProjectScreenShowcase projects={projects} />
       <Blogs initial={blogs} />
       <Newsletter />
     </main>
