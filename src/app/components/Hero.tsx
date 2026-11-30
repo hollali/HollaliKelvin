@@ -13,6 +13,7 @@ const DesktopScene = dynamic(() => import("./three/DesktopScene"), {
 import { FaGithub, FaLinkedin, FaTwitter } from "react-icons/fa";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
+import SelectedWorkScene from "./three/SelectedWorkScene";
 
 const roles = [
   "web applications",
@@ -139,6 +140,14 @@ export default function Hero() {
         <div aria-hidden className="pointer-events-none absolute inset-0 z-0 opacity-40">
           <SceneErrorBoundary>
             <DesktopScene />
+          </SceneErrorBoundary>
+        </div>
+      )}
+
+      {sceneEnabled && bootComplete && (
+        <div aria-hidden className="pointer-events-none absolute inset-0 z-0 opacity-40">
+          <SceneErrorBoundary>
+            <SelectedWorkScene />
           </SceneErrorBoundary>
         </div>
       )}
