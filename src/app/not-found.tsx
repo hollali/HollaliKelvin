@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { FaArrowLeft, FaHome } from "react-icons/fa";
+import MiniScenePanel from "./components/three/MiniScenePanel";
 
 export default function NotFound() {
   return (
     <section className="relative overflow-hidden min-h-[70vh] flex items-center justify-center py-16 md:py-24">
-      <div className="relative z-10 w-full max-w-xl mx-auto px-4">
-        <div className="terminal-card p-0 overflow-hidden">
+      <div className="relative z-10 w-full max-w-5xl mx-auto px-4">
+        <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+          <div className="terminal-card p-0 overflow-hidden">
           <div className="terminal-titlebar">
             <div className="flex gap-1.5">
               <div className="terminal-dot terminal-dot-red" />
@@ -53,6 +55,14 @@ export default function NotFound() {
               </Link>
             </div>
           </div>
+        </div>
+        <MiniScenePanel
+          variant="terminal"
+          command="~/404 --render"
+          title="signal lost"
+          caption="No route matched. The terminal is still warm."
+          height="h-64 sm:h-80"
+        />
         </div>
       </div>
     </section>

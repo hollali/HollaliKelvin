@@ -14,6 +14,7 @@ import {
 } from "react-icons/fa";
 import { motion, AnimatePresence } from "framer-motion";
 import AmbientBackground from "../components/AmbientBackground";
+import MiniScenePanel from "../components/three/MiniScenePanel";
 
 interface FormData {
   name: string;
@@ -136,6 +137,13 @@ export default function ContactClient() {
       <div className="max-w-6xl mx-auto px-4 grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
         {/* Info panel */}
         <aside className="space-y-4 lg:sticky lg:top-6">
+          <MiniScenePanel
+            variant="keyboard"
+            command="~/contact --keyboard"
+            title="start typing"
+            caption="Prefer a real keyboard? The form is right there."
+            height="h-52"
+          />
           <motion.div
             className="terminal-card py-5!"
             initial={{ opacity: 0, y: 12 }}

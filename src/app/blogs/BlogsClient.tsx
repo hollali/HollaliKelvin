@@ -8,6 +8,7 @@ import { FaCalendarAlt, FaClock, FaTag, FaArrowRight } from 'react-icons/fa'
 import { motion } from 'framer-motion'
 import { tagColors } from '@/lib/constants'
 import AmbientBackground from '../components/AmbientBackground'
+import MiniScenePanel from '../components/three/MiniScenePanel'
 
 const PER_PAGE = 10
 
@@ -55,7 +56,7 @@ export default function BlogsClient({ initial }: { initial?: Blog[] }) {
       {/* Header */}
       <section className="relative overflow-hidden pt-14 pb-8 md:pt-20 md:pb-10">
         <AmbientBackground />
-        <div className="relative z-10 max-w-5xl mx-auto px-4">
+        <div className="relative z-10 max-w-5xl mx-auto px-4 grid gap-6 lg:grid-cols-[1fr_320px] lg:items-center">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
@@ -74,6 +75,13 @@ export default function BlogsClient({ initial }: { initial?: Blog[] }) {
               {loading ? 'scanning directory...' : `total ${filtered.length} posts`}
             </p>
           </motion.div>
+          <MiniScenePanel
+            variant="floppy"
+            command="~/blogs --archive"
+            title="archive/"
+            caption="Old ideas, still readable. Stored on disk, indexed for search."
+            height="h-52"
+          />
         </div>
       </section>
 

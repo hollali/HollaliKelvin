@@ -9,9 +9,12 @@ import ProjectPhone from '../components/ProjectPhone'
 import TerminalCard from '../components/TerminalCard'
 import AmbientBackground from '../components/AmbientBackground'
 import { techColors, isMobileProject } from '@/lib/constants'
-import { FaGithub, FaExternalLinkAlt, FaSearch, FaBorderAll, FaList } from 'react-icons/fa'
+import MiniScenePanel from '../components/three/MiniScenePanel'
+import { FaGithub, FaExternalLinkAlt, FaSearch, FaBorderAll, FaList, FaGlobe, FaMobileAlt } from 'react-icons/fa'
 
 const PER_PAGE = 6
+
+type ProjectKind = 'all' | 'web' | 'mobile'
 
 function slugify(title: string) {
   return title.toLowerCase().replace(/\s+/g, '-')
@@ -21,6 +24,7 @@ export default function ProjectsClient({ initial }: { initial?: Project[] }) {
   const [projects, setProjects] = useState<Project[]>(initial ?? [])
   const [loading, setLoading] = useState(initial === undefined)
   const [filter, setFilter] = useState<string | null>(null)
+  const [kind, setKind] = useState<ProjectKind>('all')
   const [query, setQuery] = useState('')
   const [view, setView] = useState<'grid' | 'list'>('grid')
   const [page, setPage] = useState(0)
@@ -40,8 +44,19 @@ export default function ProjectsClient({ initial }: { initial?: Project[] }) {
     return Array.from(tags).sort()
   }, [projects])
 
+  const webCount = useMemo(
+    () => projects.filter((p) => !isMobileProject(p.technologies)).length,
+    [projects]
+  )
+  const mobileCount = useMemo(
+    () => projects.filter((p) => isMobileProject(p.technologies)).length,
+    [projects]
+  )
+
   const filtered = useMemo(() => {
     let list = projects
+    if (kind === 'web') list = list.filter((p) => !isMobileProject(p.technologies))
+    if (kind === 'mobile') list = list.filter((p) => isMobileProject(p.technologies))
     if (filter) list = list.filter((p) => p.technologies.includes(filter))
     if (query.trim()) {
       const q = query.trim().toLowerCase()
@@ -53,7 +68,7 @@ export default function ProjectsClient({ initial }: { initial?: Project[] }) {
       )
     }
     return list
-  }, [projects, filter, query])
+  }, [projects, kind, filter, query])
 
   const paged = useMemo(
     () => filtered.slice(0, (page + 1) * PER_PAGE),
@@ -64,6 +79,7 @@ export default function ProjectsClient({ initial }: { initial?: Project[] }) {
 
   const reset = () => {
     setFilter(null)
+    setKind('all')
     setQuery('')
     setPage(0)
   }
@@ -73,7 +89,7 @@ export default function ProjectsClient({ initial }: { initial?: Project[] }) {
       {/* Header */}
       <section className="relative overflow-hidden pt-14 pb-8 md:pt-20 md:pb-10">
         <AmbientBackground />
-        <div className="relative z-10 max-w-6xl mx-auto px-4">
+        <div className="relative z-10 max-w-6xl mx-auto px-4 grid gap-6 lg:grid-cols-[1fr_320px] lg:items-center">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
@@ -92,12 +108,42 @@ export default function ProjectsClient({ initial }: { initial?: Project[] }) {
               {loading ? 'scanning directory...' : `total ${filtered.length} entries`}
             </p>
           </motion.div>
+          <MiniScenePanel
+            variant="rocket"
+            command="~/projects --deploy"
+            title="ship it"
+            caption="From local build to production — tested, deployed, and monitored."
+            height="h-52"
+          />
         </div>
       </section>
 
       {/* Sticky toolbar */}
       <div className="sticky top-0 z-30 border-y border-[#2a2a2a] bg-[#141414]/95 backdrop-blur">
-        <div className="max-w-6xl mx-auto px-4 py-2 flex items-center gap-3">
+        <div className="max-w-6xl mx-auto px-4 py-2 flex flex-wrap items-center gap-3">
+          <div className="flex items-center gap-1 shrink-0" role="group" aria-label="Project type">
+            {[
+              { id: 'all' as const, label: 'all', count: projects.length, icon: null },
+              { id: 'web' as const, label: 'website', count: webCount, icon: FaGlobe },
+              { id: 'mobile' as const, label: 'mobile', count: mobileCount, icon: FaMobileAlt },
+            ].map((tab) => {
+              const Icon = tab.icon
+              const active = kind === tab.id
+              return (
+                <button
+                  key={tab.id}
+                  onClick={() => { setKind(tab.id); setPage(0) }}
+                  className="terminal-btn text-xs px-2.5 py-1.5 flex items-center gap-1.5 cursor-pointer"
+                  style={active ? { borderColor: 'var(--terminal-accent)', color: 'var(--terminal-accent)' } : {}}
+                  aria-pressed={active}
+                >
+                  {Icon && <Icon className="h-3 w-3" aria-hidden="true" />}
+                  {tab.label}
+                  <span className="text-[10px] opacity-60">{tab.count}</span>
+                </button>
+              )
+            })}
+          </div>
           <div className="flex-1 relative min-w-0">
             <FaSearch
               className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3 w-3 text-[#555]"
@@ -181,7 +227,7 @@ export default function ProjectsClient({ initial }: { initial?: Project[] }) {
               <br />
               <span className="text-[#555] mt-2 inline-block">No matching projects found</span>
             </div>
-            {(query || filter) && (
+            {(query || filter || kind !== 'all') && (
               <button onClick={reset} className="terminal-btn text-xs mt-4 cursor-pointer">
                 $ reset --filters
               </button>

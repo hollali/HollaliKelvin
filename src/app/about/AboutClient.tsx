@@ -24,6 +24,7 @@ import {
 } from "react-icons/fa";
 import AmbientBackground from "../components/AmbientBackground";
 import SectionHeading from "../components/SectionHeading";
+import MiniScenePanel from "../components/three/MiniScenePanel";
 
 const navSections = [
   { id: "overview", label: "overview", num: "01" },
@@ -253,6 +254,25 @@ export default function AboutClient() {
               routes to the teams and clients I collaborate with.
             </p>
           </div>
+        </div>
+      </section>
+
+      <section className="relative z-10 max-w-6xl mx-auto px-4 pb-10">
+        <div className="grid gap-5 md:grid-cols-2">
+          <MiniScenePanel
+            variant="server"
+            command="~/about --infra"
+            title="Under the hood"
+            caption="The stack I reach for when a project needs to stay up: Linux, containers, queues, and boring reliable databases."
+            height="h-60"
+          />
+          <MiniScenePanel
+            variant="desk"
+            command="~/about --workspace"
+            title="The workspace"
+            caption="Late-night builds, warm light, and a notebook that always has one more idea in it."
+            height="h-60"
+          />
         </div>
       </section>
 
