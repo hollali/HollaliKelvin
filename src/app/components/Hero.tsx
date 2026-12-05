@@ -13,14 +13,6 @@ const DesktopScene = dynamic(() => import("./three/DesktopScene"), {
 import { FaGithub, FaLinkedin, FaTwitter } from "react-icons/fa";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
-import SelectedWorkScene from "./three/SelectedWorkScene";
-
-const roles = [
-  "web applications",
-  "mobile interfaces",
-  "cloud services",
-  "open-source tools",
-];
 
 const stack = [
   "React",
@@ -57,42 +49,8 @@ const bootLines: { text: string; delay: number }[] = [
   { text: "Launching shell...          [OK]", delay: 95 },
 ];
 
-function useTypewriter(
-  words: string[],
-  opts?: { typing?: number; deleting?: number; pause?: number }
-) {
-  const { typing = 85, deleting: deleteSpeed = 40, pause = 1800 } = opts ?? {};
-  const [text, setText] = useState("");
-  const [index, setIndex] = useState(0);
-  const [deleting, setDeleting] = useState(false);
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setText(words[0]);
-      return;
-    }
-    const word = words[index % words.length];
-    let t: ReturnType<typeof setTimeout>;
-
-    if (!deleting && text === word) {
-      t = setTimeout(() => setDeleting(true), pause);
-    } else if (deleting && text === "") {
-      setDeleting(false);
-      setIndex((i) => i + 1);
-    } else {
-      t = setTimeout(() => {
-        setText(deleting ? word.slice(0, -1) : word.slice(0, text.length + 1));
-      }, deleting ? deleteSpeed : typing);
-    }
-    return () => clearTimeout(t);
-  }, [text, deleting, index, words, typing, deleteSpeed, pause]);
-
-  return text;
-}
-
 export default function Hero() {
   const sceneEnabled = useSceneEnabled();
-  const typedRole = useTypewriter(roles);
   const [visibleBootLines, setVisibleBootLines] = useState(0);
   const [bootComplete, setBootComplete] = useState<boolean>(() => {
     if (typeof window === "undefined") return false;
@@ -140,14 +98,6 @@ export default function Hero() {
         <div aria-hidden className="pointer-events-none absolute inset-0 z-0 opacity-40">
           <SceneErrorBoundary>
             <DesktopScene />
-          </SceneErrorBoundary>
-        </div>
-      )}
-
-      {sceneEnabled && bootComplete && (
-        <div aria-hidden className="pointer-events-none absolute inset-0 z-0 opacity-40">
-          <SceneErrorBoundary>
-            <SelectedWorkScene />
           </SceneErrorBoundary>
         </div>
       )}
@@ -272,11 +222,12 @@ export default function Hero() {
               <span style={{ color: "var(--terminal-accent)" }}>Hollali Kelvin</span>
               .
               <span className="block mt-2">
-                I build{" "}
+                I build and design{" "}
                 <span style={{ color: "var(--terminal-accent)" }}>
-                  {typedRole}
-                  <span className="cursor-blink">▍</span>
-                </span>
+                  software solutions
+                </span>{" "}
+                for businesses and organizations
+                <span className="cursor-blink">▍</span>
               </span>
             </h1>
 

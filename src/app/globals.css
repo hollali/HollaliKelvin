@@ -224,6 +224,18 @@ html {
     font-size: 11px;
   }
 
+  .tech-badge {
+    border: 1px solid var(--color-terminal-border);
+    background: var(--color-terminal-bg);
+    color: var(--color-terminal-text);
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .tech-badge:hover {
+    border-color: var(--terminal-accent);
+    color: var(--terminal-accent);
+  }
+
   .terminal-separator {
     border: none;
     border-top: 1px dashed var(--color-terminal-border);

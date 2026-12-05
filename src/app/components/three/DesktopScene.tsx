@@ -1,9 +1,15 @@
 "use client";
 
-import { Suspense, useRef } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Float, useGLTF, useTexture } from "@react-three/drei";
-import type { Group, Material, Mesh } from "three";
+import {
+  SRGBColorSpace,
+  type Group,
+  type Material,
+  type Mesh,
+  type Texture,
+} from "three";
 
 function HackerRoom() {
   const { nodes, materials } = useGLTF("/3d/hacker-room.glb") as unknown as {
@@ -14,6 +20,13 @@ function HackerRoom() {
   const monitorTexture = useTexture("/3d/monitor.webp");
   const group = useRef<Group>(null);
 
+  useEffect(() => {
+    [screenTexture, monitorTexture].forEach((texture: Texture) => {
+      texture.colorSpace = SRGBColorSpace;
+      texture.needsUpdate = true;
+    });
+  }, [screenTexture, monitorTexture]);
+
   useFrame((_, delta) => {
     if (group.current) group.current.rotation.y += delta * 0.02;
   });
@@ -22,7 +35,7 @@ function HackerRoom() {
     <Float speed={1.2} rotationIntensity={0.12} floatIntensity={0.3}>
       <group
         ref={group}
-        position={[0, -5.5, 0]}
+        position={[0.25, -5.5, 0]}
         rotation={[0.1, -Math.PI, 0]}
         scale={0.065}
         dispose={null}
@@ -31,7 +44,7 @@ function HackerRoom() {
           geometry={nodes.screen_screens_0.geometry}
           material={materials.screens}
         >
-          <meshBasicMaterial map={screenTexture} toneMapped={false} />
+          <meshMatcapMaterial map={screenTexture} />
         </mesh>
         <mesh
           geometry={nodes.screen_glass_glass_0.geometry}
@@ -45,7 +58,7 @@ function HackerRoom() {
           geometry={nodes.table_table_mat_0_2.geometry}
           material={materials.computer_mat}
         >
-          <meshBasicMaterial map={monitorTexture} toneMapped={false} />
+          <meshMatcapMaterial map={monitorTexture} />
         </mesh>
         <mesh
           geometry={nodes.table_table_mat_0_3.geometry}
@@ -71,7 +84,7 @@ function HackerRoom() {
           geometry={nodes.table_table_mat_0_8.geometry}
           material={materials.tv_mat}
         >
-          <meshBasicMaterial map={monitorTexture} toneMapped={false} />
+          <meshMatcapMaterial map={monitorTexture} />
         </mesh>
         <mesh
           geometry={nodes.table_table_mat_0_9.geometry}
@@ -95,14 +108,41 @@ function HackerRoom() {
 }
 
 export default function DesktopScene() {
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    try {
+      const canvas = document.createElement("canvas");
+      const context = canvas.getContext("webgl") || canvas.getContext("webgl2");
+      if (!context) {
+        setError("WebGL not available");
+      }
+    } catch {
+      setError("WebGL context creation failed");
+    }
+  }, []);
+
+  if (error) {
+    return (
+      <div className="terminal-card p-8 text-center text-gray-400">
+        <h3 className="text-xl mb-4">3D Scene Unavailable</h3>
+        <p className="mb-4">{error}</p>
+        <p className="text-sm">
+          WebGL could not be initialized. This may be due to browser restrictions,
+          sandboxed environments, or hardware limitations.
+        </p>
+      </div>
+    );
+  }
+
   return (
     <Canvas
       camera={{ position: [0, 0, 20], fov: 45 }}
       dpr={[1, 1.5]}
       gl={{ antialias: false, powerPreference: "low-power" }}
     >
-      <ambientLight intensity={1.2} />
-      <directionalLight position={[10, 10, 10]} intensity={0.6} />
+      <ambientLight intensity={1} />
+      <directionalLight position={[10, 10, 10]} intensity={0.5} />
       <Suspense fallback={null}>
         <HackerRoom />
       </Suspense>
