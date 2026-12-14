@@ -68,18 +68,18 @@ const components = {
     normal: ({ children }: { children?: ReactNode }) => <p className="text-sm md:text-base text-[#d0d0d0] leading-[1.85] mb-5">{children}</p>,
     h1: ({ children }: { children?: ReactNode }) => {
       const id = headingId(extractHeadingText(children))
-      return <h1 id={id} className="text-lg md:text-xl font-mono text-[#e0e0e0] mt-7 mb-3" style={{ color: 'var(--terminal-accent)' }}>{children}</h1>
+      return <h1 id={id} className="text-lg md:text-xl font-mono text-terminal-text mt-7 mb-3" style={{ color: 'var(--terminal-accent)' }}>{children}</h1>
     },
     h2: ({ children }: { children?: ReactNode }) => {
       const id = headingId(extractHeadingText(children))
-      return <h2 id={id} className="text-base md:text-lg font-mono text-[#e0e0e0] mt-6 mb-2.5" style={{ color: 'var(--terminal-accent)' }}>{children}</h2>
+      return <h2 id={id} className="text-base md:text-lg font-mono text-terminal-text mt-6 mb-2.5" style={{ color: 'var(--terminal-accent)' }}>{children}</h2>
     },
     h3: ({ children }: { children?: ReactNode }) => {
       const id = headingId(extractHeadingText(children))
-      return <h3 id={id} className="text-sm md:text-base font-mono text-[#e0e0e0] mt-5 mb-2" style={{ color: 'var(--terminal-accent)' }}>{children}</h3>
+      return <h3 id={id} className="text-sm md:text-base font-mono text-terminal-text mt-5 mb-2" style={{ color: 'var(--terminal-accent)' }}>{children}</h3>
     },
     blockquote: ({ children }: { children?: ReactNode }) => (
-      <blockquote className="border-l-2 px-4 py-2 my-5 text-sm text-[#999] italic" style={{ borderColor: 'var(--terminal-accent)' }}>
+      <blockquote className="border-l-2 px-4 py-2 my-5 text-sm text-terminal-subtle italic" style={{ borderColor: 'var(--terminal-accent)' }}>
         {children}
       </blockquote>
     ),
@@ -104,7 +104,7 @@ const components = {
     code: ({ children }: { children?: ReactNode }) => (
       <code className="text-[0.85em] bg-[#151515] px-1.5 py-0.5 border border-[#2a2a2a]" style={{ color: 'var(--terminal-accent)' }}>{children}</code>
     ),
-    strong: ({ children }: { children?: ReactNode }) => <strong className="text-[#e0e0e0] font-bold">{children}</strong>,
+    strong: ({ children }: { children?: ReactNode }) => <strong className="text-terminal-text font-bold">{children}</strong>,
     em: ({ children }: { children?: ReactNode }) => <em className="italic">{children}</em>,
   },
   types: {
@@ -147,7 +147,7 @@ export default async function BlogPost({ params }: Props) {
     <>
       <ReadingProgress />
       <div className="max-w-3xl mx-auto py-12 px-4">
-        <div className="text-xs text-[#666] mb-6">
+        <div className="text-xs text-terminal-muted mb-6">
           <Link href="/blogs" className="hover:opacity-80 transition-opacity" style={{ color: 'var(--terminal-accent)' }}>
             <FaArrowLeft className="inline h-3 w-3 mr-1" />
             $ cd ../blogs
@@ -166,13 +166,13 @@ export default async function BlogPost({ params }: Props) {
 
           <article className="flex-1 min-w-0">
             <div className="terminal-card">
-              <div className="text-xs text-[#666] mb-2 font-mono">
+              <div className="text-xs text-terminal-muted mb-2 font-mono">
                 <span style={{ color: 'var(--terminal-accent)' }}>~</span> $ cat blogs/{blog.slug}.md
               </div>
 
-              <h1 className="text-xl md:text-2xl font-mono text-[#e0e0e0] mb-4">{blog.title}</h1>
+              <h1 className="text-xl md:text-2xl font-mono text-terminal-text mb-4">{blog.title}</h1>
 
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[10px] text-[#666] mb-5 pb-4 border-b border-[#2a2a2a]">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[10px] text-terminal-subtle mb-5 pb-4 border-b border-[#2a2a2a]">
                 <span className="flex items-center gap-2">
                   <Image
                     src="/hollali.jpeg"
@@ -217,22 +217,22 @@ export default async function BlogPost({ params }: Props) {
               )}
 
               {blog.content && blog.content.length > 0 ? (
-                <div className="text-xs text-[#e0e0e0] leading-relaxed space-y-4">
+                <div className="text-xs text-terminal-text leading-relaxed space-y-4">
                   <PortableText value={blog.content} components={components} />
                 </div>
               ) : (
-                <p className="text-xs text-[#666] italic">No content</p>
+                <p className="text-xs text-terminal-subtle italic">No content</p>
               )}
 
               <hr className="terminal-separator my-6" />
-              <div className="text-[10px] text-[#555] text-center font-mono">--- EOF ---</div>
+              <div className="text-[10px] text-terminal-faint text-center font-mono">--- EOF ---</div>
             </div>
 
             <ShareButtons title={blog.title} url={postUrl} />
 
             {relatedPosts.length > 0 && (
               <div className="terminal-card p-4 mt-6">
-                <div className="text-[10px] text-[#555] font-mono mb-3">
+                <div className="text-[10px] text-terminal-faint font-mono mb-3">
                   <span style={{ color: 'var(--terminal-accent)' }}>$</span> ls -la related/
                 </div>
                 <div className="space-y-2">
@@ -242,8 +242,8 @@ export default async function BlogPost({ params }: Props) {
                       href={`/blogs/${rp.slug}`}
                       className="block p-2 border border-[#2a2a2a] hover:border-opacity-60 transition-colors"
                     >
-                      <div className="text-xs text-[#e0e0e0] font-mono">{rp.title}</div>
-                      <div className="flex items-center gap-2 text-[10px] text-[#555] mt-1">
+                      <div className="text-xs text-terminal-text font-mono">{rp.title}</div>
+                      <div className="flex items-center gap-2 text-[10px] text-terminal-subtle mt-1">
                         <span>{new Date(rp.date).toLocaleDateString()}</span>
                         <span>{rp.readTime}</span>
                       </div>

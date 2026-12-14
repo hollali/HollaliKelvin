@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useTheme, type TerminalMode } from "../context/ThemeContext";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const menuItems = [
@@ -24,16 +24,37 @@ const modeDots: Record<TerminalMode, string> = {
 export default function Navbar() {
   const { mode, toggleMode, setMode } = useTheme();
   const [open, setOpen] = useState(false);
+  const navRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    const onPointerDown = (e: PointerEvent) => {
+      if (!navRef.current?.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("pointerdown", onPointerDown);
+    };
+  }, [open]);
 
   return (
-    <nav className="terminal-window border-x-0 border-t-0" aria-label="Main navigation">
+    <nav
+      ref={navRef}
+      className="terminal-window border-x-0 border-t-0"
+      aria-label="Main navigation"
+    >
       <div className="terminal-titlebar">
         <div className="flex gap-1.5">
           <div className="terminal-dot terminal-dot-red" />
           <div className="terminal-dot terminal-dot-yellow" />
           <div className="terminal-dot terminal-dot-green" />
         </div>
-        <span className="text-xs text-[#666] ml-2 max-sm:hidden">
+        <span className="text-xs text-terminal-muted ml-2 max-sm:hidden">
           hollali@portfolio:~$
         </span>
         <div className="ml-auto flex items-center gap-4 text-xs">
@@ -55,7 +76,7 @@ export default function Navbar() {
               <button
                 key={key}
                 onClick={() => setMode(key)}
-                className="w-2.5 h-2.5 rounded-full border border-[#2a2a2a] transition-all"
+                className="w-3.5 h-3.5 rounded-full border border-[#2a2a2a] transition-all"
                 style={{
                   backgroundColor: key === mode ? color : "transparent",
                   transform: key === mode ? "scale(1.3)" : "scale(1)",
@@ -91,8 +112,8 @@ export default function Navbar() {
         </div>
       </div>
       <div className="hidden sm:flex justify-end px-4 py-1 border-b border-[#2a2a2a]">
-        <kbd className="text-[10px] text-[#555] font-mono">
-          ^K to search
+        <kbd className="text-[10px] text-terminal-faint font-mono">
+          ⌘K / Ctrl K to search
         </kbd>
       </div>
       <AnimatePresence>
@@ -104,7 +125,6 @@ export default function Navbar() {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.2 }}
-            role="menu"
           >
             {menuItems.map((item) => (
               <motion.div
@@ -118,7 +138,6 @@ export default function Navbar() {
                   className="block px-2 py-1 text-sm hover:opacity-80 transition-opacity"
                   style={{ color: 'var(--terminal-accent)' }}
                   onClick={() => setOpen(false)}
-                  role="menuitem"
                 >
                   $ cd {item.label}
                 </Link>

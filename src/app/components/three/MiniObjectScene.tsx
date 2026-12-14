@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
+import { useInView } from "./useInView";
 import { Bounds, Float, OrbitControls } from "@react-three/drei";
 import { DoubleSide, type Mesh } from "three";
 
@@ -404,8 +405,12 @@ export default function MiniObjectScene({
   variant: MiniObjectVariant;
   accent?: string;
 }) {
+  const { ref, inView } = useInView<HTMLDivElement>();
+
   return (
+    <div ref={ref} className="h-full w-full">
     <Canvas
+      frameloop={inView ? "always" : "never"}
       dpr={[1, 1.5]}
       camera={{ position: [0, 0, 6], fov: 40 }}
       gl={{ antialias: true, powerPreference: "low-power", alpha: true }}
@@ -434,5 +439,6 @@ export default function MiniObjectScene({
         </Float>
       </Bounds>
     </Canvas>
+    </div>
   );
 }

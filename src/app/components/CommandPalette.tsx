@@ -26,6 +26,8 @@ export default function CommandPalette() {
   const [selectedIdx, setSelectedIdx] = useState(0)
   const [content, setContent] = useState<ContentItem[]>([])
   const inputRef = useRef<HTMLInputElement>(null)
+  const paletteRef = useRef<HTMLDivElement>(null)
+  const previousFocusRef = useRef<HTMLElement | null>(null)
   const router = useRouter()
   const fetchingRef = useRef(false)
 
@@ -65,6 +67,17 @@ export default function CommandPalette() {
     return () => window.removeEventListener('keydown', handler)
   }, [open])
 
+  // Lock scroll and restore focus to the trigger when the palette closes
+  useEffect(() => {
+    if (!open) return
+    previousFocusRef.current = document.activeElement as HTMLElement | null
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = ''
+      previousFocusRef.current?.focus()
+    }
+  }, [open])
+
   useEffect(() => {
     if (open) {
       inputRef.current?.focus()
@@ -81,12 +94,15 @@ export default function CommandPalette() {
             cmd: `cat blogs/${b.slug}.md`,
             type: 'blog' as const,
           }))
-          const projectItems: ContentItem[] = (projects || []).map((p: { title: string }) => ({
-            path: '/projects',
-            label: p.title,
-            cmd: `./projects/${p.title.toLowerCase().replace(/\s+/g, '-')}`,
-            type: 'project' as const,
-          }))
+          const projectItems: ContentItem[] = (projects || []).map((p: { title: string }) => {
+            const slug = p.title.toLowerCase().replace(/\s+/g, '-')
+            return {
+              path: `/projects#${slug}`,
+              label: p.title,
+              cmd: `./projects/${slug}`,
+              type: 'project' as const,
+            }
+          })
           setContent([...blogItems, ...projectItems])
         }).catch(() => {})
       }
@@ -98,6 +114,25 @@ export default function CommandPalette() {
   useEffect(() => {
     setSelectedIdx(0)
   }, [query])
+
+  const trapFocus = (e: React.KeyboardEvent) => {
+    if (e.key !== 'Tab' || !paletteRef.current) return
+    const focusables = Array.from(
+      paletteRef.current.querySelectorAll<HTMLElement>(
+        'input, button, a[href], [tabindex]:not([tabindex="-1"])'
+      )
+    )
+    if (focusables.length === 0) return
+    const first = focusables[0]
+    const last = focusables[focusables.length - 1]
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault()
+      last.focus()
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault()
+      first.focus()
+    }
+  }
 
   const onKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === 'ArrowDown') {
@@ -123,12 +158,14 @@ export default function CommandPalette() {
     >
       <div className="fixed inset-0 bg-black/70" />
       <div
+        ref={paletteRef}
         className="relative w-full max-w-lg terminal-card p-0 overflow-hidden"
         onClick={(e) => e.stopPropagation()}
+        onKeyDown={trapFocus}
       >
         <div className="flex items-center gap-2 px-4 py-3 border-b border-[#2a2a2a]">
-          <FaSearch className="h-3 w-3 text-[#666]" aria-hidden="true" />
-          <span className="text-xs text-[#666]" style={{ color: 'var(--terminal-accent)' }}>$</span>
+          <FaSearch className="h-3 w-3 text-terminal-muted" aria-hidden="true" />
+          <span className="text-xs text-terminal-muted" style={{ color: 'var(--terminal-accent)' }}>$</span>
           <input
             ref={inputRef}
             type="text"
@@ -136,20 +173,20 @@ export default function CommandPalette() {
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={onKeyDown}
             placeholder="type a command or page name..."
-            className="flex-1 bg-transparent border-none outline-none text-xs text-[#e0e0e0] font-mono placeholder:text-[#555]"
+            className="flex-1 bg-transparent border-none outline-none text-xs text-terminal-text font-mono placeholder:text-terminal-faint"
             aria-label="Search pages and content"
           />
-          <kbd className="text-[10px] text-[#555] border border-[#2a2a2a] px-1.5 py-0.5">esc</kbd>
+          <kbd className="text-[10px] text-terminal-faint border border-[#2a2a2a] px-1.5 py-0.5">esc</kbd>
         </div>
         <div className="max-h-64 overflow-y-auto" role="listbox">
           {results.length === 0 ? (
-            <div className="px-4 py-6 text-center text-xs text-[#555] font-mono">
+            <div className="px-4 py-6 text-center text-xs text-terminal-subtle font-mono">
               No results for &ldquo;{query}&rdquo;
             </div>
           ) : (
             results.map((item, idx) => (
               <button
-                key={`${item.type}-${item.path}`}
+                key={`${item.type}-${item.path}-${item.label}`}
                 onClick={() => handleSelect(item.path)}
                 onMouseEnter={() => setSelectedIdx(idx)}
                 className="w-full flex items-center gap-3 px-4 py-2.5 text-left text-xs transition-colors"
@@ -166,10 +203,10 @@ export default function CommandPalette() {
                     <FaFile className="h-3 w-3" aria-hidden="true" />
                   )}
                 </span>
-                <span className="font-mono text-[#e0e0e0] truncate">{item.cmd}</span>
-                <span className="ml-auto text-[#555] font-mono truncate text-[9px]">{item.path}</span>
+                <span className="font-mono text-terminal-text truncate">{item.cmd}</span>
+                <span className="ml-auto text-terminal-faint font-mono truncate text-[9px]">{item.path}</span>
                 {item.type !== 'page' && (
-                  <span className="text-[9px] px-1 py-0.5 border border-[#2a2a2a] text-[#555] shrink-0">
+                  <span className="text-[9px] px-1 py-0.5 border border-[#2a2a2a] text-terminal-faint shrink-0">
                     {item.type}
                   </span>
                 )}

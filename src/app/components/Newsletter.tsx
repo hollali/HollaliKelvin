@@ -99,7 +99,7 @@ export default function Newsletter() {
             <p className="text-[10px] text-red-500 mt-3 font-mono">{"!"} {error}</p>
           )}
           {status === "idle" && (
-            <p className="text-[10px] text-[#555] mt-3 font-mono">
+            <p className="text-[10px] text-terminal-subtle mt-3 font-mono">
               # one email per month · unsubscribe anytime
             </p>
           )}

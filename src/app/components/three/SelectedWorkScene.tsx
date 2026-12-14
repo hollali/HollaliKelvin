@@ -13,10 +13,12 @@ import {
   type Texture,
 } from "three";
 import { useGLTF } from "@react-three/drei";
+import { useInView } from "./useInView";
 
 interface SelectedWorkSceneProps {
   images?: string[];
   imageInterval?: number;
+  paused?: boolean;
 }
 
 const textureCache = new Map<string, Texture>();
@@ -143,9 +145,11 @@ function Computer({ texture }: { texture?: Texture }) {
 function ImageScreen({
   images,
   imageInterval,
+  paused,
 }: {
   images: string[];
   imageInterval: number;
+  paused?: boolean;
 }) {
   const textures = useImageTextures(images);
   const [index, setIndex] = useState(0);
@@ -155,12 +159,12 @@ function ImageScreen({
   }, [textures]);
 
   useEffect(() => {
-    if (textures.length < 2) return;
+    if (paused || textures.length < 2) return;
     const timer = setInterval(() => {
       setIndex((current) => (current + 1) % textures.length);
     }, imageInterval);
     return () => clearInterval(timer);
-  }, [textures.length, imageInterval]);
+  }, [paused, textures.length, imageInterval]);
 
   return <Computer texture={textures[index % Math.max(textures.length, 1)]} />;
 }
@@ -168,8 +172,10 @@ function ImageScreen({
 export default function SelectedWorkScene({
   images = ["/3d/screen.webp"],
   imageInterval = 3000,
+  paused = false,
 }: SelectedWorkSceneProps) {
   const [error, setError] = useState<string | null>(null);
+  const { ref, inView } = useInView<HTMLDivElement>();
 
   useEffect(() => {
     try {
@@ -199,7 +205,9 @@ export default function SelectedWorkScene({
   const safeImages = images.length > 0 ? images : ["/3d/screen.webp"];
 
   return (
+    <div ref={ref} className="h-full w-full">
     <Canvas
+      frameloop={inView ? "always" : "never"}
       dpr={[1, 1.5]}
       gl={{ antialias: false, powerPreference: "low-power" }}
     >
@@ -207,7 +215,7 @@ export default function SelectedWorkScene({
       <directionalLight position={[10, 10, 5]} />
       <Center>
         <group scale={2.7} position={[0, -3, 0]} rotation={[0, -0.1, 0]}>
-          <ImageScreen images={safeImages} imageInterval={imageInterval} />
+          <ImageScreen images={safeImages} imageInterval={imageInterval} paused={paused} />
         </group>
       </Center>
       <OrbitControls
@@ -216,6 +224,7 @@ export default function SelectedWorkScene({
         enablePan={false}
       />
     </Canvas>
+    </div>
   );
 }
 

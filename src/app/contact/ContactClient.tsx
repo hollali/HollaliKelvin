@@ -115,17 +115,17 @@ export default function ContactClient() {
                   style={{ background: "var(--terminal-accent)" }}
                 />
               </span>
-              <span className="text-[#e0e0e0]">
+              <span className="text-terminal-text">
                 available for freelance & full-time roles
               </span>
             </span>
             <p className="text-xs md:text-sm mb-3" style={{ color: "var(--terminal-accent)" }}>
               hollali@portfolio ~ % cd contact/ && ./mail
             </p>
-            <h1 className="text-2xl md:text-4xl font-bold text-[#e0e0e0] mb-3">
+            <h1 className="text-2xl md:text-4xl font-bold text-terminal-text mb-3">
               Get in touch
             </h1>
-            <p className="text-sm md:text-base text-[#999] leading-relaxed max-w-2xl">
+            <p className="text-sm md:text-base text-terminal-subtle leading-relaxed max-w-2xl">
               Have a project in mind, a role to fill, or just want to say hi?
               Send a message and I&apos;ll get back to you as soon as possible.
             </p>
@@ -161,25 +161,25 @@ export default function ContactClient() {
                   style={{ background: "var(--terminal-accent)" }}
                 />
               </span>
-              <span className="text-xs text-[#e0e0e0]">system_online</span>
+              <span className="text-xs text-terminal-text">system_online</span>
               <span className="text-xs text-[#22c55e] ml-auto">[OK]</span>
             </div>
             <dl className="space-y-2 text-xs">
               <div className="flex justify-between">
-                <dt className="text-[#666]">uptime</dt>
-                <dd className="text-[#e0e0e0]">24/7</dd>
+                <dt className="text-terminal-subtle">uptime</dt>
+                <dd className="text-terminal-text">24/7</dd>
               </div>
               <div className="flex justify-between">
-                <dt className="text-[#666]">availability</dt>
+                <dt className="text-terminal-subtle">availability</dt>
                 <dd style={{ color: "var(--terminal-accent)" }}>open</dd>
               </div>
               <div className="flex justify-between">
-                <dt className="text-[#666]">response time</dt>
-                <dd className="text-[#e0e0e0]">&lt; 24 hours</dd>
+                <dt className="text-terminal-subtle">response time</dt>
+                <dd className="text-terminal-text">&lt; 24 hours</dd>
               </div>
               <div className="flex justify-between">
-                <dt className="text-[#666]">timezone</dt>
-                <dd className="text-[#e0e0e0]">GMT+0 (Accra)</dd>
+                <dt className="text-terminal-subtle">timezone</dt>
+                <dd className="text-terminal-text">GMT+0 (Accra)</dd>
               </div>
             </dl>
           </motion.div>
@@ -190,7 +190,7 @@ export default function ContactClient() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.18 }}
           >
-            <div className="text-[10px] uppercase tracking-wider text-[#666] mb-3">
+            <div className="text-[10px] uppercase tracking-wider text-terminal-subtle mb-3">
               contact_info/
             </div>
             <ul className="space-y-3">
@@ -203,18 +203,18 @@ export default function ContactClient() {
                     <item.icon className="h-3.5 w-3.5" aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
-                    <div className="text-[10px] text-[#666] uppercase tracking-wider">
+                    <div className="text-[10px] text-terminal-subtle uppercase tracking-wider">
                       {item.label}
                     </div>
                     {"href" in item && item.href ? (
                       <a
                         href={item.href}
-                        className="text-xs text-[#e0e0e0] hover:text-[var(--terminal-accent)] transition-colors break-all"
+                        className="text-xs text-terminal-text hover:text-[var(--terminal-accent)] transition-colors break-all"
                       >
                         {item.value}
                       </a>
                     ) : (
-                      <span className="text-xs text-[#e0e0e0]">{item.value}</span>
+                      <span className="text-xs text-terminal-text">{item.value}</span>
                     )}
                   </div>
                 </li>
@@ -228,7 +228,7 @@ export default function ContactClient() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.26 }}
           >
-            <div className="text-[10px] uppercase tracking-wider text-[#666] mb-3">
+            <div className="text-[10px] uppercase tracking-wider text-terminal-subtle mb-3">
               connect/
             </div>
             <div className="flex flex-wrap gap-2">
@@ -259,7 +259,7 @@ export default function ContactClient() {
         >
           <div className="flex items-center gap-2 mb-6">
             <span style={{ color: "var(--terminal-accent)" }} className="text-xs">$</span>
-            <span className="text-xs text-[#666]">mail --send --to hollali</span>
+            <span className="text-xs text-terminal-muted">mail --send --to hollali</span>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-5">
@@ -270,9 +270,12 @@ export default function ContactClient() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               {formFields.slice(0, 2).map((field) => (
                 <div key={field.name}>
-                  <label className="text-[10px] text-[#666] uppercase mb-1.5 block tracking-wider">
+                  <label
+                    htmlFor={field.name}
+                    className="text-[10px] text-terminal-subtle uppercase mb-1.5 block tracking-wider"
+                  >
                     {field.label}
-                    {field!.required && <span className="text-[#444]"> (optional)</span>}
+                    {!field.required && <span className="text-terminal-soft"> (optional)</span>}
                   </label>
                   <div className="relative">
                     <span
@@ -282,6 +285,7 @@ export default function ContactClient() {
                       $
                     </span>
                     <input
+                      id={field.name}
                       type={field.type}
                       name={field.name}
                       value={formData[field.name]}
@@ -298,8 +302,11 @@ export default function ContactClient() {
             </div>
 
             <div>
-              <label className="text-[10px] text-[#666] uppercase mb-1.5 block tracking-wider">
-                Subject <span className="text-[#444]">(optional)</span>
+              <label
+                htmlFor="subject"
+                className="text-[10px] text-terminal-subtle uppercase mb-1.5 block tracking-wider"
+              >
+                Subject <span className="text-terminal-soft">(optional)</span>
               </label>
               <div className="relative">
                 <span
@@ -309,6 +316,7 @@ export default function ContactClient() {
                   $
                 </span>
                 <input
+                  id="subject"
                   type="text"
                   name="subject"
                   value={formData.subject}
@@ -322,7 +330,10 @@ export default function ContactClient() {
             </div>
 
             <div>
-              <label className="text-[10px] text-[#666] uppercase mb-1.5 block tracking-wider">
+              <label
+                htmlFor="message"
+                className="text-[10px] text-terminal-subtle uppercase mb-1.5 block tracking-wider"
+              >
                 Message
               </label>
               <div className="relative">
@@ -333,6 +344,7 @@ export default function ContactClient() {
                   $
                 </span>
                 <textarea
+                  id="message"
                   name="message"
                   value={formData.message}
                   onChange={handleChange}
@@ -375,6 +387,8 @@ export default function ContactClient() {
             <AnimatePresence>
               {status === "success" && (
                 <motion.div
+                  role="status"
+                  aria-live="polite"
                   className="text-xs text-center p-2 rounded font-mono"
                   style={{ color: "var(--terminal-accent)", background: "color-mix(in srgb, var(--terminal-accent) 5%, transparent)" }}
                   initial={{ opacity: 0, y: -5 }}
@@ -386,6 +400,7 @@ export default function ContactClient() {
               )}
               {status === "error" && (
                 <motion.div
+                  role="alert"
                   className="text-xs text-center p-2 rounded font-mono"
                   style={{ color: "#ff4444", background: "rgba(255, 68, 68, 0.05)" }}
                   initial={{ opacity: 0, y: -5 }}

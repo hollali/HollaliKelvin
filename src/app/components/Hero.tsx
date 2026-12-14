@@ -102,6 +102,12 @@ export default function Hero() {
         </div>
       )}
 
+      {/* Scrim: keeps the 3D scene visible at the edges without washing out the copy */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(ellipse_at_center,rgba(10,10,10,0.45)_0%,rgba(10,10,10,0.25)_50%,rgba(10,10,10,0.05)_100%)]"
+      />
+
       <AnimatePresence>
         {!bootComplete && (
           <motion.div
@@ -119,8 +125,8 @@ export default function Hero() {
                 <div className="terminal-dot terminal-dot-yellow" />
                 <div className="terminal-dot terminal-dot-green" />
               </div>
-              <span className="text-xs text-[#666] ml-2">~/boot</span>
-              <span className="ml-auto text-xs text-[#555]">bash</span>
+              <span className="text-xs text-terminal-muted ml-2">~/boot</span>
+              <span className="ml-auto text-xs text-terminal-faint">bash</span>
             </div>
             <div className="p-5">
               <div
@@ -139,12 +145,12 @@ export default function Hero() {
                     transition={{ duration: 0.15 }}
                     className="flex items-center gap-2"
                   >
-                    <span className="text-[#555]">
+                    <span className="text-terminal-faint">
                       [ {String(i + 1).padStart(2, "0")} ]
                     </span>
                     <span
                       className={
-                        line.text.includes("[OK]") ? "text-[#22c55e]" : "text-[#e0e0e0]"
+                        line.text.includes("[OK]") ? "text-[#22c55e]" : "text-terminal-text"
                       }
                     >
                       {line.text}
@@ -153,7 +159,7 @@ export default function Hero() {
                 ))}
                 {visibleBootLines < bootLines.length && (
                   <motion.span
-                    className="text-[#666]"
+                    className="text-terminal-muted"
                     animate={{ opacity: [1, 0] }}
                     transition={{ duration: 0.8, repeat: Infinity }}
                   >
@@ -173,10 +179,20 @@ export default function Hero() {
                   transition={{ duration: 0.2 }}
                 />
               </div>
-              <div className="mt-2 flex items-center justify-between text-[10px] text-[#555] font-mono">
+              <div className="mt-2 flex items-center justify-between text-[10px] text-terminal-faint font-mono">
                 <span>booting hollali@portfolio...</span>
                 <span>{bootProgress === 1 ? "done" : `${Math.round(bootProgress * 100)}%`}</span>
               </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setVisibleBootLines(bootLines.length);
+                  setBootComplete(true);
+                }}
+                className="mt-3 font-mono text-[10px] text-terminal-soft transition-colors hover:text-[var(--terminal-accent)]"
+              >
+                skip boot &gt;&gt;
+              </button>
             </div>
 </div>
             </div>
@@ -208,7 +224,7 @@ export default function Hero() {
                   style={{ background: "var(--terminal-accent)" }}
                 />
               </span>
-              <span className="text-[#e0e0e0]">
+              <span className="text-terminal-text">
                 system online · available for freelance & full-time roles
               </span>
             </span>
@@ -217,7 +233,10 @@ export default function Hero() {
               hollali@portfolio ~ % ./introduce
             </p>
 
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight mb-5">
+            <h1
+              className="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight mb-5"
+              style={{ textShadow: "0 0 18px #0a0a0a, 0 0 6px #0a0a0a" }}
+            >
               Hey, I&apos;m{" "}
               <span style={{ color: "var(--terminal-accent)" }}>Hollali Kelvin</span>
               .
@@ -231,7 +250,7 @@ export default function Hero() {
               </span>
             </h1>
 
-            <p className="text-sm md:text-base text-[#999] leading-relaxed max-w-xl mb-8">
+            <p className="text-sm md:text-base text-[#b3b3b3] leading-relaxed max-w-xl mb-8">
               A software engineer from Accra, Ghana, crafting performant,
               accessible, and solidly-architected experiences — from modern web
               apps to mobile interfaces and cloud-deployed services.
@@ -255,7 +274,7 @@ export default function Hero() {
                   >
                     {stat.value}
                   </div>
-                  <div className="text-[11px] text-[#666] uppercase tracking-wider mt-1">
+                  <div className="text-[11px] text-terminal-subtle uppercase tracking-wider mt-1">
                     {stat.label}
                   </div>
                 </div>
@@ -263,7 +282,7 @@ export default function Hero() {
             </div>
 
             <div className="flex items-center flex-wrap gap-3">
-              <span className="text-[11px] text-[#666] uppercase tracking-wider mr-1">
+              <span className="text-[11px] text-terminal-subtle uppercase tracking-wider mr-1">
                 find_me_at:
               </span>
               {socials.map((social) => (
@@ -316,8 +335,8 @@ export default function Hero() {
                   <div className="terminal-dot terminal-dot-yellow" />
                   <div className="terminal-dot terminal-dot-green" />
                 </div>
-                <span className="text-xs text-[#666] ml-2">~/about</span>
-                <span className="ml-auto text-xs text-[#555]">zsh</span>
+                <span className="text-xs text-terminal-muted ml-2">~/about</span>
+                <span className="ml-auto text-xs text-terminal-faint">zsh</span>
               </div>
 
               <div className="p-6">
@@ -360,25 +379,25 @@ export default function Hero() {
 
                   <div className="font-mono text-xs leading-relaxed w-full min-w-0">
                     <p>
-                      <span className="text-[#555]">$</span>{" "}
+                      <span className="text-terminal-faint">$</span>{" "}
                       <span style={{ color: "var(--terminal-accent)" }}>whoami</span>
                     </p>
-                    <p className="text-[#e0e0e0] mb-2">Hollali Kelvin</p>
+                    <p className="text-terminal-text mb-2">Hollali Kelvin</p>
                     <p>
-                      <span className="text-[#555]">$</span>{" "}
+                      <span className="text-terminal-faint">$</span>{" "}
                       <span style={{ color: "var(--terminal-accent)" }}>pwd</span>
                     </p>
-                    <p className="text-[#e0e0e0] mb-2">~/accra/ghana</p>
+                    <p className="text-terminal-text mb-2">~/accra/ghana</p>
                     <p>
-                      <span className="text-[#555]">$</span>{" "}
+                      <span className="text-terminal-faint">$</span>{" "}
                       <span style={{ color: "var(--terminal-accent)" }}>cat</span>{" "}
                       ./stack
                     </p>
-                    <p className="text-[#e0e0e0] mb-2">[{stack.join(", ")}]</p>
+                    <p className="text-terminal-text mb-2">[{stack.join(", ")}]</p>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2 border-t border-[#2a2a2a] pt-3 text-xs text-[#666]">
+                <div className="flex items-center gap-2 border-t border-[#2a2a2a] pt-3 text-xs text-terminal-subtle">
                   <span
                     className="h-1.5 w-1.5 rounded-full"
                     style={{ background: "var(--terminal-accent)" }}

@@ -25,11 +25,11 @@ export default function Blogs({ initial }: { initial?: Blog[] }) {
     return (
       <section className="py-12">
         <div className="max-w-6xl mx-auto px-4">
-          <div className="text-xs text-[#666] mb-4">
+          <div className="text-xs text-terminal-subtle mb-4">
             <span style={{ color: 'var(--terminal-accent)' }}>~</span> $ ls -la blogs/
           </div>
           <div className="terminal-card">
-            <div className="text-xs text-[#666] font-mono">
+            <div className="text-xs text-terminal-subtle font-mono">
               <span style={{ color: 'var(--terminal-accent)' }}>$</span> fetching blogs
               <span className="terminal-loading" />
             </div>
@@ -78,17 +78,17 @@ export default function Blogs({ initial }: { initial?: Blog[] }) {
                 }}
               >
                 <div className="flex items-start gap-4">
-                  <div className="text-xs text-[#666] font-mono w-16 shrink-0 pt-0.5">
+                  <div className="text-xs text-terminal-subtle font-mono w-16 shrink-0 pt-0.5">
                     {new Date(blog.date).toLocaleDateString('en-US', { month: 'short', day: '2-digit' })}
                   </div>
                   <div className="min-w-0 flex-1">
-                    <div className="text-sm text-[#e0e0e0] mb-1 font-mono">
+                    <div className="text-sm text-terminal-text mb-1 font-mono">
                       {blog.title}
                     </div>
-                    <div className="text-xs text-[#666] line-clamp-1">
+                    <div className="text-xs text-terminal-subtle line-clamp-1">
                       {blog.excerpt}
                     </div>
-                    <div className="flex items-center gap-3 text-[10px] text-[#555] mt-1.5">
+                    <div className="flex items-center gap-3 text-[10px] text-terminal-subtle mt-1.5">
                       <span className="flex items-center gap-1">
                         <FaCalendarAlt className="h-2.5 w-2.5" />
                         {new Date(blog.date).toLocaleDateString()}
@@ -99,7 +99,7 @@ export default function Blogs({ initial }: { initial?: Blog[] }) {
                       </span>
                     </div>
                   </div>
-                  <div className="text-[#666] text-xs shrink-0 self-center">
+                  <div className="text-terminal-muted text-xs shrink-0 self-center">
                     -&gt;
                   </div>
                 </div>

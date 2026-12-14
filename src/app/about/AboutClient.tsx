@@ -168,14 +168,14 @@ export default function AboutClient() {
             >
               hollali@portfolio ~ % whoami
             </p>
-            <h1 className="text-3xl md:text-5xl font-bold text-[#e0e0e0] mb-3">
+            <h1 className="text-3xl md:text-5xl font-bold text-terminal-text mb-3">
               Hollali <span style={{ color: "var(--terminal-accent)" }}>Kelvin</span>
             </h1>
-            <p className="text-sm md:text-base text-[#999] mb-5">
+            <p className="text-sm md:text-base text-terminal-subtle mb-5">
               Software Engineer & Mobile Developer building for the web and
               beyond.
             </p>
-            <p className="text-xs md:text-sm text-[#666] leading-relaxed max-w-lg mb-6">
+            <p className="text-xs md:text-sm text-terminal-subtle leading-relaxed max-w-lg mb-6">
               Passionate about clean code and solid architecture. With a strong
               foundation in both frontend and backend engineering, I turn ideas
               into seamless user experiences and robust server-side solutions.
@@ -202,7 +202,7 @@ export default function AboutClient() {
                 <div className="terminal-dot terminal-dot-yellow" />
                 <div className="terminal-dot terminal-dot-green" />
               </div>
-              <span className="text-xs text-[#666] ml-2">neofetch</span>
+              <span className="text-xs text-terminal-muted ml-2">neofetch</span>
             </div>
             <div className="p-5">
               <pre
@@ -231,13 +231,13 @@ export default function AboutClient() {
             {sceneEnabled ? (
               <SceneErrorBoundary
                 fallback={
-                  <p className="text-xs text-[#666]">$ ./globe --error (WebGL unavailable)</p>
+                  <p className="text-xs text-terminal-subtle">$ ./globe --error (WebGL unavailable)</p>
                 }
               >
                 <GlobeScene />
               </SceneErrorBoundary>
             ) : (
-              <div className="flex h-full items-center justify-center text-xs text-[#666]">
+              <div className="flex h-full items-center justify-center text-xs text-terminal-subtle">
                 $ ./globe --offline
               </div>
             )}
@@ -246,10 +246,10 @@ export default function AboutClient() {
             <p className="text-xs mb-2" style={{ color: "var(--terminal-accent)" }}>
               $ locate --globe
             </p>
-            <h2 className="text-lg md:text-xl font-bold text-[#e0e0e0] mb-2">
+            <h2 className="text-lg md:text-xl font-bold text-terminal-text mb-2">
               Based in Accra, working everywhere
             </h2>
-            <p className="text-xs md:text-sm text-[#999] leading-relaxed">
+            <p className="text-xs md:text-sm text-terminal-subtle leading-relaxed">
               Remote-first and timezone-flexible. The globe marks home and the
               routes to the teams and clients I collaborate with.
             </p>
@@ -282,7 +282,7 @@ export default function AboutClient() {
         aria-label="On this page"
       >
         <div className="max-w-6xl mx-auto px-4 flex items-center gap-1 overflow-x-auto py-1.5 no-scrollbar">
-          <span className="text-[10px] text-[#555] font-mono mr-2 shrink-0">$ ls sections/</span>
+          <span className="text-[10px] text-terminal-faint font-mono mr-2 shrink-0">$ ls sections/</span>
           {navSections.map((sec) => (
             <a
               key={sec.id}
@@ -308,9 +308,9 @@ export default function AboutClient() {
           description="A quick look at who I am, what I do, and where I'm based."
         />
         <div className="grid gap-8 md:grid-cols-[1.2fr_0.8fr] items-start">
-          <p className="text-xs md:text-sm text-[#999] leading-relaxed">
+          <p className="text-xs md:text-sm text-terminal-subtle leading-relaxed">
             I&apos;m a self-driven software developer from{" "}
-            <span className="text-[#e0e0e0]">Accra, Ghana</span>, currently focused on
+            <span className="text-terminal-text">Accra, Ghana</span>, currently focused on
             building performant, accessible web applications and mobile
             interfaces. I love working across the full stack — from designing
             polished UIs to shipping robust APIs and cloud deployments — and I
@@ -325,7 +325,7 @@ export default function AboutClient() {
                 >
                   {stat.value}
                 </dd>
-                <dt className="text-[10px] text-[#666] uppercase tracking-wider mt-0.5">
+                <dt className="text-[10px] text-terminal-subtle uppercase tracking-wider mt-0.5">
                   {stat.label}
                 </dt>
               </div>
@@ -365,9 +365,9 @@ export default function AboutClient() {
                 {group.items.map((item) => (
                   <div
                     key={item}
-                    className="text-xs text-[#e0e0e0] flex items-center gap-2"
+                    className="text-xs text-terminal-text flex items-center gap-2"
                   >
-                    <span className="text-[#666]">|--</span>
+                    <span className="text-terminal-muted">|--</span>
                     {item}
                   </div>
                 ))}
@@ -401,7 +401,7 @@ export default function AboutClient() {
               />
               <div className="terminal-card py-4!">
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mb-2">
-                  <h3 className="text-sm text-[#e0e0e0]">{exp.title}</h3>
+                  <h3 className="text-sm text-terminal-text">{exp.title}</h3>
                   <span
                     className="text-xs flex items-center gap-1"
                     style={{ color: "var(--terminal-accent)" }}
@@ -409,7 +409,7 @@ export default function AboutClient() {
                     <FaBriefcase className="h-3 w-3" />
                     {exp.company}
                   </span>
-                  <span className="text-[10px] text-[#555] border border-[#2a2a2a] px-1.5 py-0.5 ml-auto">
+                  <span className="text-[10px] text-terminal-subtle border border-[#2a2a2a] px-1.5 py-0.5 ml-auto">
                     {exp.period}
                   </span>
                 </div>
@@ -417,9 +417,9 @@ export default function AboutClient() {
                   {exp.items.map((item, ii) => (
                     <li
                       key={ii}
-                      className="text-xs text-[#666] flex items-start gap-2"
+                      className="text-xs text-terminal-subtle flex items-start gap-2"
                     >
-                      <span className="text-[#555]">*</span>
+                      <span className="text-terminal-faint">*</span>
                       {item}
                     </li>
                   ))}
@@ -449,7 +449,7 @@ export default function AboutClient() {
               style={{ color: "var(--terminal-accent)" }}
             />
             <div className="min-w-0">
-              <div className="text-sm text-[#e0e0e0] mb-1">
+              <div className="text-sm text-terminal-text mb-1">
                 Advanced Diploma in Software Engineering
               </div>
               <div
@@ -458,7 +458,7 @@ export default function AboutClient() {
               >
                 IPMC University College &mdash; 2021 - 2025
               </div>
-              <p className="text-xs text-[#666] leading-relaxed">
+              <p className="text-xs text-terminal-subtle leading-relaxed">
                 Graduated with honors. Focused on software engineering, web
                 development, and database management. Completed several projects
                 involving full-stack development, including both frontend and
@@ -478,10 +478,10 @@ export default function AboutClient() {
           viewport={{ once: true, margin: "-40px" }}
         >
           <div>
-            <div className="text-sm md:text-base font-bold text-[#e0e0e0] mb-1">
+            <div className="text-sm md:text-base font-bold text-terminal-text mb-1">
               Let&apos;s build something great together.
             </div>
-            <p className="text-xs text-[#666]">
+            <p className="text-xs text-terminal-subtle">
               Open to freelance projects, full-time roles, and collaborations.
             </p>
           </div>
@@ -498,7 +498,7 @@ export default function AboutClient() {
             </a>
           </div>
         </motion.div>
-        <div className="flex items-center justify-center gap-6 mt-8 text-[10px] text-[#555] font-mono">
+        <div className="flex items-center justify-center gap-6 mt-8 text-[10px] text-terminal-faint font-mono">
           <span className="flex items-center gap-1.5">
             <FaMapMarkerAlt className="h-3 w-3" /> accra, ghana
           </span>

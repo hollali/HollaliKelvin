@@ -53,12 +53,12 @@ export default function TableOfContents({ content }: TableOfContentsProps) {
     <div className="terminal-card p-3 mb-6">
       <button
         onClick={() => setCollapsed(!collapsed)}
-        className="w-full flex items-center justify-between text-[10px] text-[#555] font-mono cursor-pointer"
+        className="w-full flex items-center justify-between text-[10px] text-terminal-subtle font-mono cursor-pointer"
       >
         <span>
           <span style={{ color: 'var(--terminal-accent)' }}>$</span> cat TOC.md
         </span>
-        <span className="text-[#555]">{collapsed ? '[+]' : '[-]'}</span>
+        <span className="text-terminal-faint">{collapsed ? '[+]' : '[-]'}</span>
       </button>
       {!collapsed && (
         <nav className="mt-2 space-y-1" aria-label="Table of contents">

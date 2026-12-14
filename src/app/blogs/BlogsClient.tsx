@@ -65,13 +65,13 @@ export default function BlogsClient({ initial }: { initial?: Blog[] }) {
             <p className="text-xs md:text-sm mb-3" style={{ color: 'var(--terminal-accent)' }}>
               hollali@portfolio ~ % ls -la blogs/
             </p>
-            <h1 className="text-2xl md:text-4xl font-bold text-[#e0e0e0] mb-3">Blogs</h1>
-            <p className="text-sm md:text-base text-[#999] leading-relaxed max-w-2xl">
+            <h1 className="text-2xl md:text-4xl font-bold text-terminal-text mb-3">Blogs</h1>
+            <p className="text-sm md:text-base text-terminal-subtle leading-relaxed max-w-2xl">
               Notes, tutorials, and deep dives on software engineering, web
               development, and tooling — written as I build and learn.
             </p>
             <hr className="terminal-separator" />
-            <p className="mt-3 text-xs text-[#666] font-mono">
+            <p className="mt-3 text-xs text-terminal-subtle font-mono">
               {loading ? 'scanning directory...' : `total ${filtered.length} posts`}
             </p>
           </motion.div>
@@ -126,11 +126,11 @@ export default function BlogsClient({ initial }: { initial?: Blog[] }) {
           </div>
         ) : filtered.length === 0 ? (
           <div className="terminal-card text-center py-12">
-            <div className="text-xs text-[#666] font-mono">
+            <div className="text-xs text-terminal-subtle font-mono">
               <span style={{ color: 'var(--terminal-accent)' }}>$</span> grep -ri
               &ldquo;{activeTag}&rdquo; blogs/
               <br />
-              <span className="text-[#555] mt-2 inline-block">No matching posts found</span>
+              <span className="text-terminal-subtle mt-2 inline-block">No matching posts found</span>
             </div>
           </div>
         ) : (
@@ -154,15 +154,15 @@ export default function BlogsClient({ initial }: { initial?: Blog[] }) {
                       <span className="terminal-tag text-[9px]" style={{ borderColor: 'var(--terminal-accent)', color: 'var(--terminal-accent)' }}>
                         ★ featured
                       </span>
-                      <span className="text-[#555] font-mono">~ $ cat blog/latest.md</span>
+                      <span className="text-terminal-faint font-mono">~ $ cat blog/latest.md</span>
                     </div>
-                    <h2 className="text-lg md:text-2xl font-bold text-[#e0e0e0] mb-2 group-hover:text-[var(--terminal-accent)] transition-colors">
+                    <h2 className="text-lg md:text-2xl font-bold text-terminal-text mb-2 group-hover:text-[var(--terminal-accent)] transition-colors">
                       {featured.title}
                     </h2>
-                    <p className="text-xs md:text-sm text-[#999] leading-relaxed mb-4 max-w-2xl line-clamp-2">
+                    <p className="text-xs md:text-sm text-terminal-subtle leading-relaxed mb-4 max-w-2xl line-clamp-2">
                       {featured.excerpt}
                     </p>
-                    <div className="flex flex-wrap items-center gap-4 text-[10px] text-[#666]">
+                    <div className="flex flex-wrap items-center gap-4 text-[10px] text-terminal-subtle">
                       <span className="flex items-center gap-1.5">
                         <FaCalendarAlt className="h-3 w-3" aria-hidden="true" />
                         {formatDate(featured.date)}
@@ -199,16 +199,16 @@ export default function BlogsClient({ initial }: { initial?: Blog[] }) {
                     href={`/blogs/${blog.slug}`}
                     className="group block terminal-card h-full transition-colors"
                   >
-                    <div className="text-[10px] text-[#666] font-mono mb-2">
+                    <div className="text-[10px] text-terminal-subtle font-mono mb-2">
                       {new Date(blog.date).toLocaleDateString('en-US', { month: 'short', day: '2-digit' })}
                     </div>
-                    <div className="text-sm text-[#e0e0e0] mb-1 font-mono group-hover:text-[var(--terminal-accent)] transition-colors line-clamp-1">
+                    <div className="text-sm text-terminal-text mb-1 font-mono group-hover:text-[var(--terminal-accent)] transition-colors line-clamp-1">
                       {blog.title}
                     </div>
-                    <div className="text-xs text-[#666] line-clamp-2 mb-3">
+                    <div className="text-xs text-terminal-subtle line-clamp-2 mb-3">
                       {blog.excerpt}
                     </div>
-                    <div className="flex items-center gap-3 text-[10px] text-[#555]">
+                    <div className="flex items-center gap-3 text-[10px] text-terminal-subtle">
                       <span className="flex items-center gap-1">
                         <FaClock className="h-2.5 w-2.5" aria-hidden="true" />
                         {blog.readTime}

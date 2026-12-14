@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useReducedMotion } from "framer-motion";
 import type { Project } from "@/types";
 import { sanityImageUrl } from "@/lib/image";
 import { isMobileProject } from "@/lib/constants";
@@ -40,10 +41,14 @@ export default function ProjectScreenShowcase({
 }: {
   projects: Project[];
 }) {
-  const enabled = useSceneEnabled();
+  const enabled = useSceneEnabled(768);
   const section = useRef<HTMLElement>(null);
   const [inView, setInView] = useState(false);
   const [active, setActive] = useState(0);
+  const [hovered, setHovered] = useState(false);
+  const [manuallyPaused, setManuallyPaused] = useState(false);
+  const reduceMotion = useReducedMotion();
+  const paused = hovered || manuallyPaused || Boolean(reduceMotion);
   const showcaseProjects = useMemo(
     () =>
       projects
@@ -76,12 +81,12 @@ export default function ProjectScreenShowcase({
   }, [enabled]);
 
   useEffect(() => {
-    if (!inView || images.length < 2) return;
+    if (!inView || paused || images.length < 2) return;
     const timer = setInterval(() => {
       setActive((current) => (current + 1) % images.length);
     }, 4500);
     return () => clearInterval(timer);
-  }, [inView, images.length]);
+  }, [inView, paused, images.length]);
 
   if (showcaseProjects.length === 0) return null;
 
@@ -96,7 +101,11 @@ export default function ProjectScreenShowcase({
           title="Projects on the Big Screen"
           description="Web apps I have built, rendered live on a 3D monitor."
         />
-        <div className="terminal-card grid gap-6 p-4! md:grid-cols-[1.25fr_0.75fr] md:p-6!">
+        <div
+          className="terminal-card grid gap-6 p-4! md:grid-cols-[1.25fr_0.75fr] md:p-6!"
+          onMouseEnter={() => setHovered(true)}
+          onMouseLeave={() => setHovered(false)}
+        >
           <div className="relative h-[300px] md:h-[420px] overflow-hidden rounded border border-[#2a2a2a] bg-[#0a0a0a]">
             {sceneActive ? (
               <SceneErrorBoundary
@@ -109,7 +118,7 @@ export default function ProjectScreenShowcase({
             )}
           </div>
           <div className="min-w-0">
-            <p className="text-[10px] text-[#666] font-mono uppercase tracking-wider mb-3">
+            <p className="text-[10px] text-terminal-muted font-mono uppercase tracking-wider mb-3">
               $ cat projects/display.list
             </p>
             <div className="flex flex-col gap-2">
@@ -132,11 +141,24 @@ export default function ProjectScreenShowcase({
                 </button>
               ))}
             </div>
-            <p className="text-[11px] text-[#666] mt-4">
-              {sceneActive
-                ? "drag to view · auto-rotating showcase"
-                : "static preview · 3D view needs a larger screen and motion enabled"}
-            </p>
+            <div className="mt-4 flex items-center justify-between gap-3">
+              <p className="text-[11px] text-terminal-subtle">
+                {sceneActive
+                  ? "drag to view · auto-rotating showcase"
+                  : "static preview · 3D view needs a larger screen and motion enabled"}
+              </p>
+              {images.length > 1 && (
+                <button
+                  type="button"
+                  onClick={() => setManuallyPaused((prev) => !prev)}
+                  aria-label={manuallyPaused ? "Resume automatic slideshow" : "Pause automatic slideshow"}
+                  aria-pressed={manuallyPaused}
+                  className="terminal-btn shrink-0 px-2 py-1 text-[10px]"
+                >
+                  {manuallyPaused ? "resume" : "pause"}
+                </button>
+              )}
+            </div>
           </div>
         </div>
       </div>

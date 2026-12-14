@@ -3,6 +3,7 @@
 import { Suspense, useEffect, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { useGLTF, useTexture } from "@react-three/drei";
+import { useInView } from "./useInView";
 import {
   SRGBColorSpace,
   type Group,
@@ -93,18 +94,23 @@ function Monitor({ images, activeIndex }: ProjectScreenSceneProps) {
 }
 
 export default function ProjectScreenScene(props: ProjectScreenSceneProps) {
+  const { ref, inView } = useInView<HTMLDivElement>();
+
   return (
-    <Canvas
-      dpr={[1, 1.5]}
-      gl={{ antialias: false, powerPreference: "low-power" }}
-      camera={{ position: [0, 0.5, 5], fov: 45 }}
-    >
-      <ambientLight intensity={1.4} />
-      <directionalLight position={[10, 10, 5]} intensity={0.8} />
-      <Suspense fallback={null}>
-        <Monitor {...props} />
-      </Suspense>
-    </Canvas>
+    <div ref={ref} className="h-full w-full">
+      <Canvas
+        frameloop={inView ? "always" : "never"}
+        dpr={[1, 1.5]}
+        gl={{ antialias: false, powerPreference: "low-power" }}
+        camera={{ position: [0, 0.5, 5], fov: 45 }}
+      >
+        <ambientLight intensity={1.4} />
+        <directionalLight position={[10, 10, 5]} intensity={0.8} />
+        <Suspense fallback={null}>
+          <Monitor {...props} />
+        </Suspense>
+      </Canvas>
+    </div>
   );
 }
 

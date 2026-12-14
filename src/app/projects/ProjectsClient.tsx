@@ -98,13 +98,13 @@ export default function ProjectsClient({ initial }: { initial?: Project[] }) {
             <p className="text-xs md:text-sm mb-3" style={{ color: 'var(--terminal-accent)' }}>
               hollali@portfolio ~ % ls -la projects/
             </p>
-            <h1 className="text-2xl md:text-4xl font-bold text-[#e0e0e0] mb-3">Projects</h1>
-            <p className="text-sm md:text-base text-[#999] leading-relaxed max-w-2xl">
+            <h1 className="text-2xl md:text-4xl font-bold text-terminal-text mb-3">Projects</h1>
+            <p className="text-sm md:text-base text-terminal-subtle leading-relaxed max-w-2xl">
               A curated collection of web and mobile projects I&apos;ve designed, built,
               and shipped — from product apps to developer tooling.
             </p>
             <hr className="terminal-separator" />
-            <p className="mt-3 text-xs text-[#666] font-mono">
+            <p className="mt-3 text-xs text-terminal-subtle font-mono">
               {loading ? 'scanning directory...' : `total ${filtered.length} entries`}
             </p>
           </motion.div>
@@ -146,7 +146,7 @@ export default function ProjectsClient({ initial }: { initial?: Project[] }) {
           </div>
           <div className="flex-1 relative min-w-0">
             <FaSearch
-              className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3 w-3 text-[#555]"
+              className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3 w-3 text-terminal-faint"
               aria-hidden="true"
             />
             <label htmlFor="project-search" className="sr-only">Search projects</label>
@@ -156,7 +156,7 @@ export default function ProjectsClient({ initial }: { initial?: Project[] }) {
               value={query}
               onChange={(e) => { setQuery(e.target.value); setPage(0) }}
               placeholder='grep -ri "react" projects/'
-              className="w-full bg-transparent border border-[#2a2a2a] pl-8 pr-3 py-1.5 text-xs text-[#e0e0e0] font-mono outline-none focus:border-[var(--terminal-accent)] placeholder:text-[#555]"
+              className="w-full bg-transparent border border-[#2a2a2a] pl-8 pr-3 py-1.5 text-xs text-terminal-text font-mono outline-none focus:border-[var(--terminal-accent)] placeholder:text-terminal-faint"
             />
           </div>
           <div className="flex items-center gap-1 text-xs shrink-0" role="group" aria-label="View mode">
@@ -221,11 +221,11 @@ export default function ProjectsClient({ initial }: { initial?: Project[] }) {
           </div>
         ) : filtered.length === 0 ? (
           <div className="terminal-card text-center py-12">
-            <div className="text-xs text-[#666] font-mono">
+            <div className="text-xs text-terminal-subtle font-mono">
               <span style={{ color: 'var(--terminal-accent)' }}>$</span> grep -ri
               &ldquo;{query || filter || '*'}&rdquo; projects/
               <br />
-              <span className="text-[#555] mt-2 inline-block">No matching projects found</span>
+              <span className="text-terminal-subtle mt-2 inline-block">No matching projects found</span>
             </div>
             {(query || filter || kind !== 'all') && (
               <button onClick={reset} className="terminal-btn text-xs mt-4 cursor-pointer">
@@ -242,6 +242,7 @@ export default function ProjectsClient({ initial }: { initial?: Project[] }) {
             {paged.map((project, idx) => (
               <motion.div
                 key={project.title}
+                id={slugify(project.title)}
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: idx * 0.05 }}
@@ -264,12 +265,13 @@ export default function ProjectsClient({ initial }: { initial?: Project[] }) {
             {paged.map((project, idx) => (
               <motion.div
                 key={project.title}
+                id={slugify(project.title)}
                 initial={{ opacity: 0, x: -8 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: idx * 0.03 }}
                 className="group flex flex-wrap md:flex-nowrap items-center gap-x-4 gap-y-1 border-b border-[#1e1e1e] last:border-b-0 px-4 py-3 transition-colors hover:bg-[rgba(255,255,255,0.02)]"
               >
-                <div className="hidden md:block text-[10px] text-[#666] font-mono w-[88px] shrink-0">
+                <div className="hidden md:block text-[10px] text-terminal-muted font-mono w-[88px] shrink-0">
                   drwxr-xr-x
                 </div>
                 <div className="hidden lg:block w-[72px] shrink-0 text-[10px] font-mono"
@@ -281,12 +283,12 @@ export default function ProjectsClient({ initial }: { initial?: Project[] }) {
                     href={project.demoLink || project.githubLink || '#'}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-xs md:text-sm font-mono text-[#e0e0e0] hover:text-[var(--terminal-accent)] truncate transition-colors"
+                    className="text-xs md:text-sm font-mono text-terminal-text hover:text-[var(--terminal-accent)] truncate transition-colors"
                     aria-label={`Open ${project.title}`}
                   >
                     ./{slugify(project.title)}
                   </Link>
-                  <p className="text-[10px] text-[#666] truncate mt-0.5 hidden sm:block">
+                  <p className="text-[10px] text-terminal-subtle truncate mt-0.5 hidden sm:block">
                     {project.description}
                   </p>
                 </div>
@@ -298,7 +300,7 @@ export default function ProjectsClient({ initial }: { initial?: Project[] }) {
                     </span>
                   ))}
                   {project.technologies.length > 3 && (
-                    <span className="text-[9px] text-[#555] self-center">+{project.technologies.length - 3}</span>
+                    <span className="text-[9px] text-terminal-subtle self-center">+{project.technologies.length - 3}</span>
                   )}
                 </div>
                 <div className="flex items-center gap-3 text-xs shrink-0">
@@ -307,7 +309,7 @@ export default function ProjectsClient({ initial }: { initial?: Project[] }) {
                       href={project.githubLink}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[#999] hover:text-[var(--terminal-accent)] transition-colors flex items-center gap-1 text-[10px]"
+                      className="text-terminal-subtle hover:text-[var(--terminal-accent)] transition-colors flex items-center gap-1 text-[10px]"
                       aria-label={`${project.title} source code on GitHub`}
                     >
                       <FaGithub className="h-3 w-3" aria-hidden="true" />
@@ -319,7 +321,7 @@ export default function ProjectsClient({ initial }: { initial?: Project[] }) {
                       href={project.demoLink}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[#999] hover:text-[var(--terminal-accent)] transition-colors flex items-center gap-1 text-[10px]"
+                      className="text-terminal-subtle hover:text-[var(--terminal-accent)] transition-colors flex items-center gap-1 text-[10px]"
                       aria-label={`${project.title} live demo`}
                     >
                       <FaExternalLinkAlt className="h-3 w-3" aria-hidden="true" />

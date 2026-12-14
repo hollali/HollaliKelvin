@@ -2,6 +2,8 @@
 
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
+import Image from "next/image";
+import { useReducedMotion } from "framer-motion";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import {
@@ -134,7 +136,10 @@ export default function SelectedWorkPage({
   );
   const [loading, setLoading] = useState(initial === undefined);
   const [selectedProjectIndex, setSelectedProjectIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [manuallyPaused, setManuallyPaused] = useState(false);
+  const reduceMotion = useReducedMotion();
+  const paused = hovered || manuallyPaused || Boolean(reduceMotion);
 
   useEffect(() => {
     getProjects()
@@ -192,7 +197,7 @@ export default function SelectedWorkPage({
             title="My Selected Work"
             description="A selection of web apps I've designed, built, and shipped."
           />
-          <div className="terminal-card text-xs text-[#666] font-mono">
+          <div className="terminal-card text-xs text-terminal-subtle font-mono">
             {loading ? (
               <>
                 <span style={{ color: "var(--terminal-accent)" }}>$</span>{" "}
@@ -218,8 +223,8 @@ export default function SelectedWorkPage({
   return (
     <section
       className="py-12"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
     >
       <div className="max-w-6xl mx-auto px-4">
         <SectionHeading
@@ -227,7 +232,7 @@ export default function SelectedWorkPage({
           title="My Selected Work"
           description="A selection of web apps I've designed, built, and shipped."
           action={
-            <span className="text-[11px] font-mono text-[#666]">
+            <span className="text-[11px] font-mono text-terminal-subtle">
               [{String(selectedProjectIndex + 1).padStart(2, "0")} /{" "}
               {String(projectCount).padStart(2, "0")}]
             </span>
@@ -255,23 +260,23 @@ export default function SelectedWorkPage({
                   <span className="text-xs uppercase">HW</span>
                 )}
               </div>
-              <span className="text-[10px] font-mono text-[#666]">
+              <span className="text-[10px] font-mono text-terminal-subtle">
                 {String(selectedProjectIndex + 1).padStart(2, "0")} /{" "}
                 {String(projectCount).padStart(2, "0")}
               </span>
             </div>
 
             <div className="flex flex-col gap-3">
-              <p className="animatedText text-xl font-semibold text-[#e0e0e0]">
+              <p className="animatedText text-xl font-semibold text-terminal-text">
                 {currentProject.title}
               </p>
               {description && (
-                <p className="animatedText text-sm leading-relaxed text-[#999]">
+                <p className="animatedText text-sm leading-relaxed text-terminal-subtle">
                   {description}
                 </p>
               )}
               {currentProject.subdesc && (
-                <p className="animatedText text-sm leading-relaxed text-[#999]">
+                <p className="animatedText text-sm leading-relaxed text-terminal-subtle">
                   {currentProject.subdesc}
                 </p>
               )}
@@ -287,16 +292,18 @@ export default function SelectedWorkPage({
               <div className="flex items-center justify-between gap-4 flex-wrap">
                 {link ? (
                   <a
-                    className="flex items-center gap-2 text-xs text-[#999] transition-colors hover:text-[var(--terminal-accent)]"
+                    className="flex items-center gap-2 text-xs text-terminal-subtle transition-colors hover:text-[var(--terminal-accent)]"
                     href={link}
                     target="_blank"
                     rel="noreferrer"
                   >
                     Check Live Site
-                    <img
+                    <Image
                       src="/assets/arrow-up.png"
                       alt=""
                       aria-hidden="true"
+                      width={12}
+                      height={12}
                       className="w-3 h-3"
                     />
                   </a>
@@ -307,11 +314,20 @@ export default function SelectedWorkPage({
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
+                    aria-label={manuallyPaused ? "Resume automatic slideshow" : "Pause automatic slideshow"}
+                    aria-pressed={manuallyPaused}
+                    className="terminal-btn flex h-9 w-9 items-center justify-center p-0 text-[10px]"
+                    onClick={() => setManuallyPaused((prev) => !prev)}
+                  >
+                    {manuallyPaused ? "▶" : "❚❚"}
+                  </button>
+                  <button
+                    type="button"
                     aria-label="Previous project"
                     className="terminal-btn flex h-9 w-9 items-center justify-center p-0"
                     onClick={() => handleNavigation("previous")}
                   >
-                    <img src="/assets/left-arrow.png" alt="" className="w-3.5" />
+                    <Image src="/assets/left-arrow.png" alt="" width={14} height={14} className="w-3.5" />
                   </button>
                   <button
                     type="button"
@@ -319,9 +335,11 @@ export default function SelectedWorkPage({
                     className="terminal-btn flex h-9 w-9 items-center justify-center p-0"
                     onClick={() => handleNavigation("next")}
                   >
-                    <img
+                    <Image
                       src="/assets/right-arrow.png"
                       alt=""
+                      width={14}
+                      height={14}
                       className="w-3.5"
                     />
                   </button>
@@ -334,6 +352,7 @@ export default function SelectedWorkPage({
             <SelectedWorkScene
               images={sceneImages}
               imageInterval={IMAGE_INTERVAL}
+              paused={paused}
             />
           </div>
         </div>

@@ -3,6 +3,7 @@
 import { Suspense, useEffect, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Float, useGLTF, useTexture } from "@react-three/drei";
+import { useInView } from "./useInView";
 import {
   SRGBColorSpace,
   type Group,
@@ -109,6 +110,7 @@ function HackerRoom() {
 
 export default function DesktopScene() {
   const [error, setError] = useState<string | null>(null);
+  const { ref, inView } = useInView<HTMLDivElement>();
 
   useEffect(() => {
     try {
@@ -136,17 +138,20 @@ export default function DesktopScene() {
   }
 
   return (
-    <Canvas
-      camera={{ position: [0, 0, 20], fov: 45 }}
-      dpr={[1, 1.5]}
-      gl={{ antialias: false, powerPreference: "low-power" }}
-    >
-      <ambientLight intensity={1} />
-      <directionalLight position={[10, 10, 10]} intensity={0.5} />
-      <Suspense fallback={null}>
-        <HackerRoom />
-      </Suspense>
-    </Canvas>
+    <div ref={ref} className="h-full w-full">
+      <Canvas
+        frameloop={inView ? "always" : "never"}
+        camera={{ position: [0, 0, 20], fov: 45 }}
+        dpr={[1, 1.5]}
+        gl={{ antialias: false, powerPreference: "low-power" }}
+      >
+        <ambientLight intensity={1} />
+        <directionalLight position={[10, 10, 10]} intensity={0.5} />
+        <Suspense fallback={null}>
+          <HackerRoom />
+        </Suspense>
+      </Canvas>
+    </div>
   );
 }
 

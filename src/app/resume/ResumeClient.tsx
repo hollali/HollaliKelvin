@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { FaEnvelope, FaMapMarkerAlt, FaBriefcase, FaGraduationCap, FaCheck, FaPrint } from 'react-icons/fa'
 import { motion } from 'framer-motion'
 import AmbientBackground from '../components/AmbientBackground'
+import MiniScenePanel from '../components/three/MiniScenePanel'
 
 const skillGroups = [
   { label: 'Frontend', items: ['React / Next.js', 'TypeScript', 'Tailwind CSS', 'JavaScript', 'Redux / Zustand'] },
@@ -49,8 +50,8 @@ export default function ResumeClient() {
             <p className="text-xs md:text-sm mb-3" style={{ color: 'var(--terminal-accent)' }}>
               hollali@portfolio ~ % cat resume.md
             </p>
-            <h1 className="text-2xl md:text-4xl font-bold text-[#e0e0e0] mb-3">Resume</h1>
-            <p className="text-sm md:text-base text-[#999] leading-relaxed max-w-2xl">
+            <h1 className="text-2xl md:text-4xl font-bold text-terminal-text mb-3">Resume</h1>
+            <p className="text-sm md:text-base text-terminal-subtle leading-relaxed max-w-2xl">
               A snapshot of my experience, skills, and education. Want the PDF
               version? Send me a message and I&apos;ll fire it over.
             </p>
@@ -70,23 +71,23 @@ export default function ResumeClient() {
           >
             <div className="flex items-center gap-2 mb-1">
               <span className="h-2 w-2 rounded-full" style={{ background: 'var(--terminal-accent)' }} />
-              <span className="text-[10px] text-[#666] uppercase tracking-wider">
+              <span className="text-[10px] text-terminal-subtle uppercase tracking-wider">
                 status: available
               </span>
             </div>
-            <h2 className="text-lg font-bold text-[#e0e0e0] mb-1">Hollali Kelvin</h2>
-            <p className="text-xs text-[#666] mb-4">Software Engineer / Mobile Developer</p>
+            <h2 className="text-lg font-bold text-terminal-text mb-1">Hollali Kelvin</h2>
+            <p className="text-xs text-terminal-subtle mb-4">Software Engineer / Mobile Developer</p>
 
             <dl className="space-y-2 text-xs">
               <div className="flex items-center gap-2">
-                <FaEnvelope className="h-3 w-3 shrink-0 text-[#555]" aria-hidden="true" />
-                <a href="mailto:dheztinykartel@gmail.com" className="text-[#e0e0e0] hover:text-[var(--terminal-accent)] transition-colors break-all">
+                <FaEnvelope className="h-3 w-3 shrink-0 text-terminal-faint" aria-hidden="true" />
+                <a href="mailto:dheztinykartel@gmail.com" className="text-terminal-text hover:text-[var(--terminal-accent)] transition-colors break-all">
                   dheztinykartel@gmail.com
                 </a>
               </div>
               <div className="flex items-center gap-2">
-                <FaMapMarkerAlt className="h-3 w-3 shrink-0 text-[#555]" aria-hidden="true" />
-                <span className="text-[#e0e0e0]">Accra, Ghana</span>
+                <FaMapMarkerAlt className="h-3 w-3 shrink-0 text-terminal-faint" aria-hidden="true" />
+                <span className="text-terminal-text">Accra, Ghana</span>
               </div>
             </dl>
 
@@ -108,13 +109,22 @@ export default function ResumeClient() {
             </div>
           </motion.div>
 
+          <MiniScenePanel
+            variant="terminal"
+            command="~/resume --render"
+            title="resume.md"
+            caption="Experience, skills, and education rendered straight from the terminal."
+            height="h-52"
+            className="no-print"
+          />
+
           <motion.div
             className="terminal-card py-4!"
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
           >
-            <div className="text-[10px] uppercase tracking-wider text-[#666] mb-3">
+            <div className="text-[10px] uppercase tracking-wider text-terminal-subtle mb-3">
               quick_skills/
             </div>
             <div className="flex flex-wrap gap-1.5">
@@ -136,7 +146,7 @@ export default function ResumeClient() {
             transition={{ delay: 0.1 }}
           >
             <div className="text-xs mb-3" style={{ color: 'var(--terminal-accent)' }}># Summary</div>
-            <p className="text-xs md:text-sm text-[#e0e0e0] leading-relaxed">
+            <p className="text-xs md:text-sm text-terminal-text leading-relaxed">
               Passionate Software Developer with expertise in building modern web
               applications. Strong foundation in both frontend and backend
               technologies, creating seamless user experiences and robust
@@ -160,19 +170,19 @@ export default function ResumeClient() {
                     aria-hidden
                   />
                   <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 mb-1.5">
-                    <h3 className="text-sm text-[#e0e0e0]">{exp.role}</h3>
+                    <h3 className="text-sm text-terminal-text">{exp.role}</h3>
                     <span className="text-xs flex items-center gap-1" style={{ color: 'var(--terminal-accent)' }}>
                       <FaBriefcase className="h-3 w-3" aria-hidden="true" />
                       {exp.company}
                     </span>
-                    <span className="text-[10px] text-[#555] border border-[#2a2a2a] px-1.5 py-0.5 ml-auto">
+                    <span className="text-[10px] text-terminal-subtle border border-[#2a2a2a] px-1.5 py-0.5 ml-auto">
                       {exp.period}
                     </span>
                   </div>
                   <ul className="space-y-1">
                     {exp.items.map((item, ii) => (
-                      <li key={ii} className="text-xs text-[#666] flex items-start gap-2">
-                        <span className="text-[#555]">*</span>
+                      <li key={ii} className="text-xs text-terminal-subtle flex items-start gap-2">
+                        <span className="text-terminal-faint">*</span>
                         {item}
                       </li>
                     ))}
@@ -192,11 +202,11 @@ export default function ResumeClient() {
             <div className="flex items-start gap-3">
               <FaGraduationCap className="h-5 w-5 shrink-0 mt-0.5" style={{ color: 'var(--terminal-accent)' }} aria-hidden="true" />
               <div>
-                <div className="text-sm text-[#e0e0e0]">Advanced Diploma in Software Engineering</div>
+                <div className="text-sm text-terminal-text">Advanced Diploma in Software Engineering</div>
                 <div className="text-xs mb-1" style={{ color: 'var(--terminal-accent)' }}>
                   IPMC University College | 2021 - 2025
                 </div>
-                <p className="text-xs text-[#666]">
+                <p className="text-xs text-terminal-subtle">
                   Graduated with honors. Focused on software engineering, web
                   development, and database management.
                 </p>
@@ -214,12 +224,12 @@ export default function ResumeClient() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
               {skillGroups.map((group) => (
                 <div key={group.label}>
-                  <div className="text-xs text-[#666] mb-2">
+                  <div className="text-xs text-terminal-subtle mb-2">
                     <span style={{ color: 'var(--terminal-accent)' }}>{group.label.toLowerCase()}/</span>
                   </div>
                   <ul className="space-y-1">
                     {group.items.map((item) => (
-                      <li key={item} className="text-xs text-[#e0e0e0] flex items-start gap-2">
+                      <li key={item} className="text-xs text-terminal-text flex items-start gap-2">
                         <FaCheck className="h-3 w-3 shrink-0 mt-0.5" style={{ color: 'var(--terminal-accent)' }} aria-hidden="true" />
                         {item}
                       </li>

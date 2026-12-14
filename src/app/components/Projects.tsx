@@ -27,11 +27,11 @@ export default function Projects({ initial }: { initial?: Project[] }) {
     return (
       <section className="py-12">
         <div className="max-w-6xl mx-auto px-4">
-          <div className="text-xs text-[#666] mb-4">
+          <div className="text-xs text-terminal-subtle mb-4">
             <span style={{ color: 'var(--terminal-accent)' }}>~</span> $ ls -la projects/
           </div>
           <div className="terminal-card">
-            <div className="text-xs text-[#666] font-mono">
+            <div className="text-xs text-terminal-subtle font-mono">
               <span style={{ color: 'var(--terminal-accent)' }}>$</span> fetching projects
               <span className="terminal-loading" />
             </div>

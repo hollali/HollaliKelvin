@@ -5,7 +5,10 @@
   --color-terminal-surface: #141414;
   --color-terminal-border: #2a2a2a;
   --color-terminal-text: #e0e0e0;
+  --color-terminal-subtle: #999999;
   --color-terminal-muted: #666666;
+  --color-terminal-faint: #555555;
+  --color-terminal-soft: #888888;
   --color-terminal-green: #00ff41;
   --color-terminal-amber: #ffb000;
   --color-terminal-blue: #00bfff;
@@ -47,6 +50,18 @@ html {
 ::selection {
   background: color-mix(in srgb, var(--terminal-accent) 25%, transparent);
   color: var(--color-terminal-text);
+}
+
+/* Keep keyboard focus obvious everywhere, including inputs that opt out with outline-none */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--terminal-accent);
+  outline-offset: 2px;
 }
 
 ::-webkit-scrollbar {
@@ -213,13 +228,14 @@ html {
     padding: 16px;
   }
 
-  .terminal-card:hover {
+  /* Only hint at interactivity on cards that actually contain controls */
+  .terminal-card:has(a, button, input, textarea, select):hover {
     border-color: var(--terminal-accent);
   }
 
   .terminal-tag {
     border: 1px solid var(--color-terminal-muted);
-    color: var(--color-terminal-muted);
+    color: #999;
     padding: 2px 8px;
     font-size: 11px;
   }

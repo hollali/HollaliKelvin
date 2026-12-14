@@ -32,7 +32,7 @@ export default function ShareButtons({ title, url }: ShareButtonsProps) {
 
   return (
     <div className="terminal-card p-3 mt-6">
-      <div className="text-[10px] text-[#555] font-mono mb-2">
+      <div className="text-[10px] text-terminal-subtle font-mono mb-2">
         <span style={{ color: 'var(--terminal-accent)' }}>$</span> ./share --post &ldquo;{title}&rdquo;
       </div>
       <div className="flex gap-2">

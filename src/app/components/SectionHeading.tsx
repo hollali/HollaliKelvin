@@ -33,11 +33,11 @@ export default function SectionHeading({
           >
             {prompt}
           </p>
-          <h2 className="text-lg md:text-xl font-bold text-[#e0e0e0]">
+          <h2 className="text-lg md:text-xl font-bold text-terminal-text">
             {title}
           </h2>
           {description && (
-            <p className="text-xs md:text-sm text-[#999] mt-2 max-w-xl leading-relaxed">
+            <p className="text-xs md:text-sm text-terminal-subtle mt-2 max-w-xl leading-relaxed">
               {description}
             </p>
           )}

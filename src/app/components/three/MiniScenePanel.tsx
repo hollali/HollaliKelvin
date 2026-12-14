@@ -30,7 +30,7 @@ interface MiniScenePanelProps {
 
 function Fallback({ label }: { label: string }) {
   return (
-    <div className="flex h-full items-center justify-center font-mono text-xs text-[#666]">
+    <div className="flex h-full items-center justify-center font-mono text-xs text-terminal-subtle">
       $ ./render {label}
     </div>
   );
@@ -56,8 +56,8 @@ export default function MiniScenePanel({
           <div className="terminal-dot terminal-dot-yellow" />
           <div className="terminal-dot terminal-dot-green" />
         </div>
-        <span className="ml-2 truncate text-xs text-[#666]">{command}</span>
-        <span className="ml-auto text-xs text-[#555]">webgl</span>
+        <span className="ml-2 truncate text-xs text-terminal-muted">{command}</span>
+        <span className="ml-auto text-xs text-terminal-faint">webgl</span>
       </div>
       <div className={`relative w-full ${height}`} aria-hidden="true">
         {enabled ? (
@@ -73,10 +73,10 @@ export default function MiniScenePanel({
       {(title || caption) && (
         <div className="border-t border-[#2a2a2a] px-4 py-3">
           {title && (
-            <p className="font-mono text-xs text-[#e0e0e0] md:text-sm">{title}</p>
+            <p className="font-mono text-xs text-terminal-text md:text-sm">{title}</p>
           )}
           {caption && (
-            <p className="mt-1 text-[11px] leading-relaxed text-[#777]">
+            <p className="mt-1 text-[11px] leading-relaxed text-terminal-subtle">
               {caption}
             </p>
           )}

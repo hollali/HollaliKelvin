@@ -80,8 +80,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
-      <body className={`font-mono bg-[#0a0a0a] text-[#e0e0e0] ${geistMono.variable}`}>
+    <html lang="en" className="dark" suppressHydrationWarning>
+      <body className={`font-mono bg-[#0a0a0a] text-terminal-text ${geistMono.variable}`}>
+        {/* Applies the saved terminal accent before first paint (no flash, works without JS) */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){try{var c={green:'#00ff41',amber:'#ffb000',blue:'#00bfff',purple:'#bf7fff',red:'#ff4444'};var m=localStorage.getItem('terminal-mode')||'green';if(!c[m])m='green';document.documentElement.style.setProperty('--terminal-accent',c[m]);document.documentElement.classList.add(m,'dark');}catch(e){}})();",
+          }}
+        />
         <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:z-[10000] focus:top-2 focus:left-2 focus:terminal-btn focus:text-xs">
           Skip to content
         </a>

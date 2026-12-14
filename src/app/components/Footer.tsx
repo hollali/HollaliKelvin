@@ -51,7 +51,7 @@ export default function Footer() {
             transition={{ duration: 0.4, delay: 0.1 }}
           >
             <div className="text-[11px] font-mono" style={{ color: 'var(--terminal-accent)' }}>hollali@portfolio</div>
-            <p className="text-[#666] mt-2 leading-relaxed max-w-xs">
+            <p className="text-terminal-subtle mt-2 leading-relaxed max-w-xs">
               Software engineer building performant web & mobile experiences from Accra, Ghana.
             </p>
           </motion.div>
@@ -63,13 +63,13 @@ export default function Footer() {
             viewport={{ once: true }}
             transition={{ duration: 0.4, delay: 0.2 }}
           >
-            <div className="text-[11px] uppercase tracking-wider text-[#666] mb-2">navigate</div>
+            <div className="text-[11px] uppercase tracking-wider text-terminal-subtle mb-2">navigate</div>
             <ul className="space-y-1 font-mono">
               {navLinks.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-[#666] hover:text-[var(--terminal-accent)] transition-colors"
+                    className="text-terminal-subtle hover:text-[var(--terminal-accent)] transition-colors"
                     style={pathname === item.href ? { color: 'var(--terminal-accent)' } : undefined}
                   >
                     ./{item.label}
@@ -85,7 +85,7 @@ export default function Footer() {
             viewport={{ once: true }}
             transition={{ duration: 0.4, delay: 0.3 }}
           >
-            <div className="text-[11px] uppercase tracking-wider text-[#666] mb-2">connect</div>
+            <div className="text-[11px] uppercase tracking-wider text-terminal-subtle mb-2">connect</div>
             <div className="flex gap-2 mb-4">
               {iconLinks.map((link) => (
                 <motion.a
@@ -103,8 +103,8 @@ export default function Footer() {
                 </motion.a>
               ))}
             </div>
-            <div className="text-[#555] font-mono">
-              <span className="text-[#666]">&copy; {new Date().getFullYear()}</span> Hollali Kelvin
+            <div className="text-terminal-subtle font-mono">
+              <span className="text-terminal-subtle">&copy; {new Date().getFullYear()}</span> Hollali Kelvin
               <span className="ml-3">exit code: <span style={{ color: 'var(--terminal-accent)' }}>0</span></span>
             </div>
           </motion.div>
@@ -115,14 +115,14 @@ export default function Footer() {
       <div className="border-t border-[#2a2a2a] px-4 py-1 flex items-center justify-between text-[10px] font-mono">
         <div className="flex items-center gap-4">
           <span style={{ color: 'var(--terminal-accent)' }}>hollali@portfolio</span>
-          <span className="text-[#555]">|</span>
-          <span className="text-[#666]">{pathname}</span>
+          <span className="text-terminal-faint">|</span>
+          <span className="text-terminal-muted">{pathname}</span>
         </div>
-        <div className="flex items-center gap-4 text-[#555]">
+        <div className="flex items-center gap-4 text-terminal-faint">
           <span>next.js 16</span>
-          <span className="text-[#555]">|</span>
+          <span className="text-terminal-faint">|</span>
           <span>react 19</span>
-          <span className="text-[#555]">|</span>
+          <span className="text-terminal-faint">|</span>
           <span style={{ color: 'var(--terminal-accent)' }}>{time}</span>
         </div>
       </div>

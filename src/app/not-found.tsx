@@ -14,8 +14,8 @@ export default function NotFound() {
               <div className="terminal-dot terminal-dot-yellow" />
               <div className="terminal-dot terminal-dot-green" />
             </div>
-            <span className="text-xs text-[#666] ml-2">~/404</span>
-            <span className="ml-auto text-xs text-[#555]">bash</span>
+            <span className="text-xs text-terminal-muted ml-2">~/404</span>
+            <span className="ml-auto text-xs text-terminal-faint">bash</span>
           </div>
 
           <div className="p-6 md:p-8">
@@ -30,11 +30,11 @@ export default function NotFound() {
               404
             </div>
 
-            <h1 className="text-base md:text-lg font-mono text-[#e0e0e0] mb-3">
+            <h1 className="text-base md:text-lg font-mono text-terminal-text mb-3">
               error: page not found
             </h1>
 
-            <p className="text-xs md:text-sm text-[#999] leading-relaxed mb-8">
+            <p className="text-xs md:text-sm text-terminal-subtle leading-relaxed mb-8">
               The page you&apos;re looking for doesn&apos;t exist, was moved, or was
               never compiled. Try navigating back to a known directory.
             </p>
