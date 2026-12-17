@@ -175,6 +175,14 @@ Create a webhook in Sanity (**API → Webhooks**) that fires on create, update, 
 
 The endpoint calls `revalidatePath('/', 'layout')`, so the next request serves fresh content. Requests without a matching secret are rejected with `401`.
 
+### Email (Resend)
+
+The contact form (`/api/contact`) and newsletter signup (`/api/newsletter`) send email through [Resend](https://resend.com).
+
+- **Locally**: set `RESEND_API_KEY` and `CONTACT_EMAIL` in `.env.local`, then restart the dev server (env changes are not hot-reloaded). `.env.local` is gitignored, so keys never reach the repo.
+- **Production**: add the same variables in Netlify (**Site configuration → Environment variables**). Without a key the routes run in demo mode and report success without sending anything.
+- **Sending domain**: until a domain is verified in Resend, mail can only be delivered to the Resend account owner's address, and the contact route sends from `onboarding@resend.dev`. Verify a domain in Resend, then update the `from` address in `src/app/api/contact/route.ts` to send anywhere.
+
 ### Styling
 
 - **Colors** - Tailwind v4 theme variables live in `src/app/globals.css`

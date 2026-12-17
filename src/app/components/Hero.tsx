@@ -129,24 +129,34 @@ export default function Hero() {
       <AnimatePresence>
         {!bootComplete && (
           <motion.div
-            className="absolute inset-0 z-20 flex items-center justify-center px-4 bg-[#0a0a0a]"
+            className="fixed inset-0 z-[60] flex items-center justify-center bg-[#0a0a0a] px-4 py-4"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
           >
             <div className="w-full max-w-xl sm:max-w-2xl">
-              <div className="terminal-card p-0 overflow-hidden max-h-[calc(100dvh-2rem)] overflow-y-auto">
-            <div className="terminal-titlebar">
+              <div className="terminal-card flex max-h-[calc(100dvh-2rem)] flex-col overflow-hidden p-0">
+            <div className="terminal-titlebar shrink-0">
               <div className="flex gap-1.5">
                 <div className="terminal-dot terminal-dot-red" />
                 <div className="terminal-dot terminal-dot-yellow" />
                 <div className="terminal-dot terminal-dot-green" />
               </div>
               <span className="text-xs text-terminal-muted ml-2">~/boot</span>
-              <span className="ml-auto text-xs text-terminal-faint">bash</span>
+              <span className="ml-auto hidden text-xs text-terminal-faint sm:inline">bash</span>
+              <button
+                type="button"
+                onClick={() => {
+                  setVisibleBootLines(bootLines.length);
+                  setBootComplete(true);
+                }}
+                className="ml-3 font-mono text-[10px] text-terminal-soft transition-colors hover:text-[var(--terminal-accent)]"
+              >
+                skip &gt;&gt;
+              </button>
             </div>
-            <div className="p-4 sm:p-5">
+            <div className="flex min-h-0 flex-1 flex-col overflow-y-auto p-4 sm:p-5">
               <div
                 className="text-[11px] sm:text-xs mb-4"
                 style={{ color: "var(--terminal-accent)" }}
@@ -155,7 +165,7 @@ export default function Hero() {
               </div>
 
               <div className="flex flex-col gap-3 sm:flex-row sm:gap-4">
-                <div className="min-w-0 flex-1 font-mono text-[11px] sm:text-xs space-y-1 sm:space-y-1.5 min-h-[160px] sm:min-h-[180px]">
+                <div className="min-w-0 flex-1 font-mono text-[11px] sm:text-xs space-y-1 sm:space-y-1.5 min-h-[120px] sm:min-h-[160px]">
                   {bootLines.slice(0, visibleBootLines).map((line, i) => {
                     const [message, status] = line.text.split("[OK]");
                     return (
@@ -189,7 +199,7 @@ export default function Hero() {
                   )}
                 </div>
 
-                <div className="relative h-28 w-full shrink-0 overflow-hidden border border-[#2a2a2a] bg-[#0d0d0d] sm:h-auto sm:w-44">
+                <div className="relative h-24 w-full shrink-0 overflow-hidden border border-[#2a2a2a] bg-[#0d0d0d] sm:h-auto sm:w-44">
                   <span className="pointer-events-none absolute top-1.5 left-2 z-10 font-mono text-[9px] text-terminal-faint">
                     ~/boot<span style={{ color: "var(--terminal-accent)" }}>/3d</span>
                   </span>
@@ -226,16 +236,6 @@ export default function Hero() {
                 <span>booting hollali@portfolio...</span>
                 <span>{bootProgress === 1 ? "done" : `${Math.round(bootProgress * 100)}%`}</span>
               </div>
-              <button
-                type="button"
-                onClick={() => {
-                  setVisibleBootLines(bootLines.length);
-                  setBootComplete(true);
-                }}
-                className="mt-3 font-mono text-[10px] text-terminal-soft transition-colors hover:text-[var(--terminal-accent)]"
-              >
-                skip boot &gt;&gt;
-              </button>
             </div>
 </div>
             </div>
