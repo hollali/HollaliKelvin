@@ -226,8 +226,8 @@ export default function AboutClient() {
       </section>
 
       <section className="relative z-10 max-w-6xl mx-auto px-4 pb-10">
-        <div className="terminal-card grid gap-5 p-5! md:grid-cols-[320px_1fr] md:items-center">
-          <div className="relative h-[260px] w-full">
+        <div className="terminal-card grid gap-4 p-4! sm:gap-5 sm:p-5! md:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)] md:items-center">
+          <div className="relative h-[72vw] max-h-[340px] min-h-[240px] w-full sm:h-[360px] sm:max-h-none md:h-[440px] lg:h-[480px]">
             {sceneEnabled ? (
               <SceneErrorBoundary
                 fallback={
@@ -242,14 +242,14 @@ export default function AboutClient() {
               </div>
             )}
           </div>
-          <div>
+          <div className="text-center md:text-left">
             <p className="text-xs mb-2" style={{ color: "var(--terminal-accent)" }}>
               $ locate --globe
             </p>
             <h2 className="text-lg md:text-xl font-bold text-terminal-text mb-2">
               Based in Accra, working everywhere
             </h2>
-            <p className="text-xs md:text-sm text-terminal-subtle leading-relaxed">
+            <p className="text-xs md:text-sm text-terminal-subtle leading-relaxed mx-auto max-w-md md:max-w-none">
               Remote-first and timezone-flexible. The globe marks home and the
               routes to the teams and clients I collaborate with.
             </p>

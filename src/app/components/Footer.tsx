@@ -112,17 +112,17 @@ export default function Footer() {
       </div>
 
       {/* Status bar row */}
-      <div className="border-t border-[#2a2a2a] px-4 py-1 flex items-center justify-between text-[10px] font-mono">
-        <div className="flex items-center gap-4">
-          <span style={{ color: 'var(--terminal-accent)' }}>hollali@portfolio</span>
+      <div className="border-t border-[#2a2a2a] px-4 py-1 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-[10px] font-mono">
+        <div className="flex min-w-0 items-center gap-2 sm:gap-4">
+          <span className="shrink-0" style={{ color: 'var(--terminal-accent)' }}>hollali@portfolio</span>
           <span className="text-terminal-faint">|</span>
-          <span className="text-terminal-muted">{pathname}</span>
+          <span className="text-terminal-muted truncate">{pathname}</span>
         </div>
-        <div className="flex items-center gap-4 text-terminal-faint">
-          <span>next.js 16</span>
-          <span className="text-terminal-faint">|</span>
-          <span>react 19</span>
-          <span className="text-terminal-faint">|</span>
+        <div className="flex items-center gap-2 sm:gap-4 text-terminal-faint">
+          <span className="hidden sm:inline">next.js 16</span>
+          <span className="hidden sm:inline text-terminal-faint">|</span>
+          <span className="hidden sm:inline">react 19</span>
+          <span className="hidden sm:inline text-terminal-faint">|</span>
           <span style={{ color: 'var(--terminal-accent)' }}>{time}</span>
         </div>
       </div>

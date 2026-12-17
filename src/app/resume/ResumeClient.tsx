@@ -93,7 +93,7 @@ export default function ResumeClient() {
 
             <hr className="terminal-separator my-4" />
 
-            <div className="flex gap-2 no-print">
+            <div className="flex flex-col gap-2 no-print sm:flex-row">
               <button
                 onClick={() => window.print()}
                 className="terminal-btn terminal-btn-accent text-xs flex-1 flex items-center justify-center gap-2 py-2.5 cursor-pointer"

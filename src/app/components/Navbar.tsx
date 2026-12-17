@@ -58,7 +58,7 @@ export default function Navbar() {
           hollali@portfolio:~$
         </span>
         <div className="ml-auto flex items-center gap-4 text-xs">
-          <div className="hidden sm:flex items-center gap-4">
+          <div className="hidden md:flex items-center gap-4">
             {menuItems.map((item) => (
               <Link
                 key={item.href}
@@ -71,7 +71,7 @@ export default function Navbar() {
             ))}
           </div>
 
-          <div className="hidden sm:flex items-center gap-1.5" role="radiogroup" aria-label="Theme color">
+          <div className="hidden md:flex items-center gap-1.5" role="radiogroup" aria-label="Theme color">
             {(Object.entries(modeDots) as [TerminalMode, string][]).map(([key, color]) => (
               <button
                 key={key}
@@ -101,7 +101,7 @@ export default function Navbar() {
 
           <button
             onClick={() => setOpen(!open)}
-            className="sm:hidden hover:opacity-80 transition-opacity"
+            className="md:hidden hover:opacity-80 transition-opacity"
             style={{ color: 'var(--terminal-accent)' }}
             aria-expanded={open}
             aria-controls="mobile-menu"
@@ -111,7 +111,7 @@ export default function Navbar() {
           </button>
         </div>
       </div>
-      <div className="hidden sm:flex justify-end px-4 py-1 border-b border-[#2a2a2a]">
+      <div className="hidden md:flex justify-end px-4 py-1 border-b border-[#2a2a2a]">
         <kbd className="text-[10px] text-terminal-faint font-mono">
           ⌘K / Ctrl K to search
         </kbd>
@@ -120,7 +120,7 @@ export default function Navbar() {
         {open && (
           <motion.div
             id="mobile-menu"
-            className="sm:hidden border-b border-[#2a2a2a] p-2 space-y-1 overflow-hidden"
+            className="md:hidden border-b border-[#2a2a2a] p-2 space-y-1 overflow-hidden"
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}

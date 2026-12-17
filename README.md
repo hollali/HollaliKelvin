@@ -15,6 +15,7 @@ A modern, responsive portfolio website built with Next.js, showcasing projects, 
 ### 🎨 **Design & UI**
 
 - **Fully Responsive** - Seamlessly adapts to all screen sizes
+- **Interactive 3D Globe** - Customer locations on every continent around a HQ marker, with click-to-fly, clustering when zoomed out, day/night textures, and keyboard controls
 - **Dark/Light Mode** - Toggle between themes with smooth transitions
 - **Modern Design** - Clean, minimalist interface with attention to detail
 - **Accessibility First** - WCAG compliant with keyboard navigation support
@@ -145,6 +146,7 @@ const fadeInUp = {
 - **`Blog`** - Article listings and individual post pages
 - **`Contact`** - Contact form with validation
 - **`Footer`** - Social links and additional navigation
+- **`GlobeScene`** - Interactive `react-globe.gl` customer globe (drag to rotate, scroll to zoom, click a city to fly to it, arrow keys / `+` `-` / `R` / `D` shortcuts)
 
 ### UI Components
 
@@ -182,6 +184,8 @@ The endpoint calls `revalidatePath('/', 'layout')`, so the next request serves f
 ### SEO & Meta
 
 Page metadata is defined with Next.js `metadata` exports in `src/app/layout.tsx` and each page. Set `NEXT_PUBLIC_SITE_URL` for canonical URLs, the sitemap, and the RSS feed.
+
+Google Search Console site verification is served from `public/google2e9719c9585ab664.html` (HTML file method); keep that file in place after verifying, and submit `https://<your-domain>/sitemap.xml` in Search Console.
 
 ---
 

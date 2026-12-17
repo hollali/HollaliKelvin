@@ -144,7 +144,7 @@ export default function ProjectsClient({ initial }: { initial?: Project[] }) {
               )
             })}
           </div>
-          <div className="flex-1 relative min-w-0">
+          <div className="flex-1 relative min-w-0 basis-full order-last sm:order-none sm:basis-auto">
             <FaSearch
               className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3 w-3 text-terminal-faint"
               aria-hidden="true"
