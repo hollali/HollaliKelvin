@@ -10,9 +10,22 @@ const DesktopScene = dynamic(() => import("./three/DesktopScene"), {
   ssr: false,
   loading: () => null,
 });
+const MiniObjectScene = dynamic(() => import("./three/MiniObjectScene"), {
+  ssr: false,
+  loading: () => null,
+});
 import { FaGithub, FaLinkedin, FaTwitter } from "react-icons/fa";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
+import { useTheme } from "../context/ThemeContext";
+
+const accentMap = {
+  green: "#00ff41",
+  amber: "#ffb000",
+  blue: "#00bfff",
+  purple: "#bf7fff",
+  red: "#ff4444",
+} as const;
 
 const stack = [
   "React",
@@ -49,8 +62,13 @@ const bootLines: { text: string; delay: number }[] = [
   { text: "Launching shell...          [OK]", delay: 95 },
 ];
 
+// Small pause after the last boot line so the splash (and its 3D model) can be seen
+const BOOT_HOLD_MS = 1500;
+
 export default function Hero() {
   const sceneEnabled = useSceneEnabled();
+  const { mode } = useTheme();
+  const accent = accentMap[mode] ?? accentMap.green;
   const [visibleBootLines, setVisibleBootLines] = useState(0);
   const [bootComplete, setBootComplete] = useState<boolean>(() => {
     if (typeof window === "undefined") return false;
@@ -63,7 +81,7 @@ export default function Hero() {
       return;
     }
     if (visibleBootLines >= bootLines.length) {
-      const t = setTimeout(() => setBootComplete(true), 180);
+      const t = setTimeout(() => setBootComplete(true), BOOT_HOLD_MS);
       return () => clearTimeout(t);
     }
     const t = setTimeout(
@@ -117,8 +135,8 @@ export default function Hero() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
           >
-            <div className="w-full max-w-xl">
-              <div className="terminal-card p-0 overflow-hidden">
+            <div className="w-full max-w-xl sm:max-w-2xl">
+              <div className="terminal-card p-0 overflow-hidden max-h-[calc(100dvh-2rem)] overflow-y-auto">
             <div className="terminal-titlebar">
               <div className="flex gap-1.5">
                 <div className="terminal-dot terminal-dot-red" />
@@ -128,44 +146,69 @@ export default function Hero() {
               <span className="text-xs text-terminal-muted ml-2">~/boot</span>
               <span className="ml-auto text-xs text-terminal-faint">bash</span>
             </div>
-            <div className="p-5">
+            <div className="p-4 sm:p-5">
               <div
-                className="text-xs mb-4"
+                className="text-[11px] sm:text-xs mb-4"
                 style={{ color: "var(--terminal-accent)" }}
               >
                 hollali@portfolio ~ % ./boot
               </div>
 
-              <div className="font-mono text-xs space-y-1.5 min-h-[150px]">
-                {bootLines.slice(0, visibleBootLines).map((line, i) => (
-                  <motion.div
-                    key={i}
-                    initial={{ opacity: 0, x: -8 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.15 }}
-                    className="flex items-center gap-2"
-                  >
-                    <span className="text-terminal-faint">
-                      [ {String(i + 1).padStart(2, "0")} ]
-                    </span>
-                    <span
-                      className={
-                        line.text.includes("[OK]") ? "text-[#22c55e]" : "text-terminal-text"
+              <div className="flex flex-col gap-3 sm:flex-row sm:gap-4">
+                <div className="min-w-0 flex-1 font-mono text-[11px] sm:text-xs space-y-1 sm:space-y-1.5 min-h-[160px] sm:min-h-[180px]">
+                  {bootLines.slice(0, visibleBootLines).map((line, i) => {
+                    const [message, status] = line.text.split("[OK]");
+                    return (
+                      <motion.div
+                        key={i}
+                        initial={{ opacity: 0, x: -8 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ duration: 0.15 }}
+                        className="flex items-start gap-2"
+                      >
+                        <span className="shrink-0 text-terminal-faint">
+                          [ {String(i + 1).padStart(2, "0")} ]
+                        </span>
+                        <span className="min-w-0 break-words text-terminal-text">
+                          {message}
+                          {status !== undefined && (
+                            <span style={{ color: "var(--terminal-accent)" }}>[OK]</span>
+                          )}
+                        </span>
+                      </motion.div>
+                    );
+                  })}
+                  {visibleBootLines < bootLines.length && (
+                    <motion.span
+                      className="text-terminal-muted"
+                      animate={{ opacity: [1, 0] }}
+                      transition={{ duration: 0.8, repeat: Infinity }}
+                    >
+                      _
+                    </motion.span>
+                  )}
+                </div>
+
+                <div className="relative h-28 w-full shrink-0 overflow-hidden border border-[#2a2a2a] bg-[#0d0d0d] sm:h-auto sm:w-44">
+                  <span className="pointer-events-none absolute top-1.5 left-2 z-10 font-mono text-[9px] text-terminal-faint">
+                    ~/boot<span style={{ color: "var(--terminal-accent)" }}>/3d</span>
+                  </span>
+                  {sceneEnabled ? (
+                    <SceneErrorBoundary
+                      fallback={
+                        <div className="flex h-full items-center justify-center px-2 text-center font-mono text-[9px] text-terminal-subtle">
+                          $ ./render --error
+                        </div>
                       }
                     >
-                      {line.text}
-                    </span>
-                  </motion.div>
-                ))}
-                {visibleBootLines < bootLines.length && (
-                  <motion.span
-                    className="text-terminal-muted"
-                    animate={{ opacity: [1, 0] }}
-                    transition={{ duration: 0.8, repeat: Infinity }}
-                  >
-                    _
-                  </motion.span>
-                )}
+                      <MiniObjectScene variant="server" accent={accent} />
+                    </SceneErrorBoundary>
+                  ) : (
+                    <div className="flex h-full items-center justify-center font-mono text-[9px] text-terminal-subtle">
+                      $ ./render --offline
+                    </div>
+                  )}
+                </div>
               </div>
 
               <div
@@ -283,7 +326,7 @@ export default function Hero() {
 
             <div className="flex items-center flex-wrap gap-3">
               <span className="text-[11px] text-terminal-subtle uppercase tracking-wider mr-1">
-                find_me_at:
+                find_me_on:
               </span>
               {socials.map((social) => (
                 <a
@@ -404,7 +447,7 @@ export default function Hero() {
                   />
                   <span>system_online</span>
                   <span className="ml-auto">
-                    <span className="text-[#22c55e]">[OK]</span> open for new work
+                    <span style={{ color: "var(--terminal-accent)" }}>[OK]</span> open for new work
                   </span>
                 </div>
               </div>

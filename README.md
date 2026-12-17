@@ -220,7 +220,7 @@ Sanity API routes send `Cache-Control: no-store`, so client-side refreshes alway
 
 ### Netlify (this project)
 
-Pushes to `main` trigger a Netlify production build through the Netlify API in `.github/workflows/deploy.yml`. Netlify runs `npm run build` from `netlify.toml` with its Next.js runtime, which is required for API routes, ISR, and webhook revalidation. Do **not** upload `.next/` as a static publish directory — that breaks those features.
+Pushes and pull requests to `main` run `.github/workflows/ci.yml` (type check, lint, production build, Playwright smoke tests). When CI succeeds on `main`, `.github/workflows/deploy.yml` triggers a Netlify production build through the Netlify API. Netlify runs `npm run build` from `netlify.toml` with its Next.js runtime, which is required for API routes, ISR, and webhook revalidation. Do **not** upload `.next/` as a static publish directory — that breaks those features.
 
 One-time setup:
 
@@ -229,7 +229,7 @@ One-time setup:
    - `NETLIFY_BUILD_HOOK_URL` — a Netlify build hook URL (simplest), **or**
    - both `NETLIFY_AUTH_TOKEN` (personal access token) and `NETLIFY_SITE_ID` (project ID).
    
-   The workflow fails with an explicit error if none are set.
+   Until one of these is set, the deploy workflow skips the trigger with a warning instead of failing (Netlify's own Git integration may still deploy on push).
 3. Set these environment variables in Netlify (**Site configuration → Environment variables**):
    - `NEXT_PUBLIC_SANITY_PROJECT_ID`
    - `NEXT_PUBLIC_SANITY_DATASET`

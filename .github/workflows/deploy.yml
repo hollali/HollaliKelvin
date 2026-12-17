@@ -35,8 +35,8 @@ jobs:
           fi
 
           if [ -z "$NETLIFY_AUTH_TOKEN" ] || [ -z "$NETLIFY_SITE_ID" ]; then
-            echo "::error::Netlify credentials are missing. Set NETLIFY_BUILD_HOOK_URL, or both NETLIFY_AUTH_TOKEN and NETLIFY_SITE_ID, in the repository's Actions secrets."
-            exit 1
+            echo "::warning::Netlify credentials are missing, skipping the build trigger. Set NETLIFY_BUILD_HOOK_URL, or both NETLIFY_AUTH_TOKEN and NETLIFY_SITE_ID, in the repository's Actions secrets (Netlify's Git integration may already deploy on push)."
+            exit 0
           fi
 
           curl --fail-with-body --silent --show-error \
