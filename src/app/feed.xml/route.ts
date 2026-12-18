@@ -2,7 +2,7 @@ import { client } from '@/sanity/client'
 import { NextResponse } from 'next/server'
 
 export async function GET() {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://hollali-portfolio.netlify.app'
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://hollali.dev'
 
   const blogs: { title: string; slug: string; excerpt: string; date: string }[] = await client.fetch(
     `*[_type == "blog" && defined(slug.current)] | order(date desc) {

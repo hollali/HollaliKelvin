@@ -175,13 +175,32 @@ Create a webhook in Sanity (**API → Webhooks**) that fires on create, update, 
 
 The endpoint calls `revalidatePath('/', 'layout')`, so the next request serves fresh content. Requests without a matching secret are rejected with `401`.
 
+A second webhook drives the newsletter (see below):
+
+- **URL**: `https://<your-domain>/api/newsletter/send`
+- **Trigger**: create and update
+- **Filter**: `_type == "blog"`
+- **Projection**: `{ _type, "slug": slug.current }`
+- **Include drafts**: off
+- **HTTP headers**: `x-webhook-secret: <SANITY_REVALIDATE_SECRET>`
+
 ### Email (Resend)
 
-The contact form (`/api/contact`) and newsletter signup (`/api/newsletter`) send email through [Resend](https://resend.com).
+The contact form (`/api/contact`) and newsletter (`/api/newsletter`) send email through [Resend](https://resend.com).
 
 - **Locally**: set `RESEND_API_KEY` and `CONTACT_EMAIL` in `.env.local`, then restart the dev server (env changes are not hot-reloaded). `.env.local` is gitignored, so keys never reach the repo.
 - **Production**: add the same variables in Netlify (**Site configuration → Environment variables**). Without a key the routes run in demo mode and report success without sending anything.
-- **Sending domain**: until a domain is verified in Resend, mail can only be delivered to the Resend account owner's address, and the contact route sends from `onboarding@resend.dev`. Verify a domain in Resend, then update the `from` address in `src/app/api/contact/route.ts` to send anywhere.
+- **Sending domain**: until a domain is verified in Resend, mail can only be delivered to the Resend account owner's address, and the contact route sends from `onboarding@resend.dev`. Verify a domain in Resend, then set `NEWSLETTER_FROM` and update the `from` address in `src/app/api/contact/route.ts` to send anywhere.
+
+### Newsletter
+
+`/api/newsletter` adds the email to a Resend audience named **Portfolio Subscribers** (created on first use) and sends a welcome email. Repeat signups are ignored, and unsubscribed contacts are re-subscribed.
+
+`/api/newsletter/send` is the webhook endpoint for new blog posts. It looks the post up in Sanity, renders the email, and sends a Resend broadcast to the audience. Each broadcast is named `Blog: <slug>`, which acts as an idempotency key so re-publishing a post never emails subscribers twice.
+
+- **Preview without sending**: `POST /api/newsletter/send?dryRun=1` with the webhook header and a body like `{ "slug": "<post-slug>" }` returns the rendered subject, HTML, and text instead of sending.
+- **Env vars**: `RESEND_API_KEY`, `NEWSLETTER_FROM` (sender, defaults to `Hollali Kelvin <onboarding@resend.dev>`), `SANITY_REVALIDATE_SECRET`.
+- **Double opt-in** can be enabled for the audience in the Resend dashboard.
 
 ### Styling
 
@@ -206,6 +225,7 @@ Google Search Console site verification is served from `public/google2e9719c9585
 | `/api/revalidate`        | Webhook endpoint for on-demand revalidation  |
 | `/api/contact`           | Contact form delivery via Resend             |
 | `/api/newsletter`        | Newsletter signup                            |
+| `/api/newsletter/send`   | Webhook endpoint that emails new blog posts   |
 
 Sanity API routes send `Cache-Control: no-store`, so client-side refreshes always see published changes.
 
@@ -243,14 +263,14 @@ One-time setup:
    - `NEXT_PUBLIC_SANITY_DATASET`
    - `NEXT_PUBLIC_SITE_URL`
    - `SANITY_REVALIDATE_SECRET` (must match the Sanity webhook header)
-   - `RESEND_API_KEY` and `CONTACT_EMAIL` (optional, for the contact form)
+   - `RESEND_API_KEY`, `CONTACT_EMAIL`, and `NEWSLETTER_FROM` (optional, for the contact form and newsletter)
 
 ### Vercel
 
 1. Push your code to GitHub
 2. Import your repository on [Vercel](https://vercel.com)
 3. Configure the same environment variables
-4. Add the Sanity webhook pointing to `https://<your-domain>/api/revalidate`
+4. Add the Sanity webhooks pointing to `https://<your-domain>/api/revalidate` and `https://<your-domain>/api/newsletter/send`
 
 ---
 

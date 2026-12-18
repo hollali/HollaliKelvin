@@ -140,7 +140,7 @@ export default async function BlogPost({ params }: Props) {
       )
     : []
 
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://hollali-portfolio.netlify.app'
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://hollali.dev'
   const postUrl = `${baseUrl}/blogs/${slug}`
 
   return (

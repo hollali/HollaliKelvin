@@ -12,7 +12,7 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://hollali-portfolio.netlify.app";
+const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://hollali.dev";
 
 const jsonLd = {
   "@context": "https://schema.org",

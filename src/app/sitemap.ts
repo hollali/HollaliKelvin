@@ -2,7 +2,7 @@ import { client } from '@/sanity/client'
 import type { MetadataRoute } from 'next'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://hollali-portfolio.netlify.app'
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://hollali.dev'
 
   const staticPages = [
     { url: baseUrl, lastModified: new Date(), changeFrequency: 'monthly' as const, priority: 1 },

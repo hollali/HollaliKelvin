@@ -212,7 +212,7 @@ export default function AboutClient() {
 {`      .--.       hollali@portfolio
      |o_o |      ----------------
      |:_/ |      OS:      Portfolio v1.0
-    //   \\ \\     Host:    hollali-portfolio.netlify.app
+    //   \\ \\     Host:    hollali.dev
    (|     | )    Kernel:  Next.js 16.2.9
   /'\\_   _/\`\\    Shell:   React 19.0.0
   \\___)=(___/    Terminal: Geist Mono
