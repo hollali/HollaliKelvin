@@ -1,6 +1,6 @@
 # 🚀 Hollali Portfolio
 
-A modern, responsive portfolio website built with Next.js, showcasing projects, skills, and blogs with stunning animations and a sleek design.
+Personal portfolio of Hollali Kelvin ([hollali.dev](https://hollali.dev)): projects, blog, and resume built with Next.js, TypeScript, Tailwind CSS, Sanity CMS, and Framer Motion.
 
 ![Next.js](https://img.shields.io/badge/Next.js-13+-black?style=flat-square&logo=next.js)
 ![TypeScript](https://img.shields.io/badge/TypeScript-4.5+-blue?style=flat-square&logo=typescript)
