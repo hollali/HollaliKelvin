@@ -15,6 +15,8 @@ interface ImageCarouselProps {
   paused?: boolean
   /** Tailwind bottom offset for the dots / pause button (e.g. to clear a home indicator). */
   controlsBottomClass?: string
+  /** Slide to show first (used when opening a specific photo). */
+  initialIndex?: number
 }
 
 const SWIPE_THRESHOLD = 40
@@ -28,8 +30,11 @@ export default function ImageCarousel({
   sizes = '(max-width: 768px) 200px, 260px',
   paused = false,
   controlsBottomClass = 'bottom-2',
+  initialIndex = 0,
 }: ImageCarouselProps) {
-  const [currentIndex, setCurrentIndex] = useState(0)
+  const [currentIndex, setCurrentIndex] = useState(() =>
+    Math.min(Math.max(initialIndex, 0), Math.max(images.length - 1, 0))
+  )
   const [isHovered, setIsHovered] = useState(false)
   const [isFocusWithin, setIsFocusWithin] = useState(false)
   const [isPaused, setIsPaused] = useState(false)

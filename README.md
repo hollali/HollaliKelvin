@@ -157,7 +157,7 @@ const fadeInUp = {
 - **`Form`** - Input fields with validation
 - **`ThemeToggle`** - Dark/light mode switcher
 - **`TableOfContents`** - Blog TOC with active-section tracking, progress counter, and nested headings
-- **`ProjectPhone`** - Interactive iPhone mockup for mobile projects: Apple-style lock screen (tap or swipe up to unlock), home screen with app grid, full-screen photo and terminal apps with a home gesture, glass/bezel frame, and pointer tilt (disabled with `prefers-reduced-motion`)
+- **`ProjectPhone`** - Interactive iPhone mockup for mobile projects: Apple-style lock screen (tap or swipe up to unlock), home screen with app grid, a working power button (screen off / wake), apps that zoom out of their icons, a full-screen screenshot viewer for project images, and an interactive terminal (`help`, `ls`, `cat`, `stack`, `github`, `demo`, `clear`, `exit`). Glass/bezel frame and pointer tilt, disabled with `prefers-reduced-motion`
 - **`ImageCarousel`** - Auto-advancing project images with full manual control: swipe/drag (touch, pen, mouse), prev/next arrows, dot indicators, pause/resume, and arrow-key navigation
 - **`BlogMetaBar`** - Sticky post bar with reading progress, copy link, and back-to-top
 - **`CopyButton`** - Copies code blocks to the clipboard
