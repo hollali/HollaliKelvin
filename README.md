@@ -16,6 +16,7 @@ Personal portfolio of Hollali Kelvin ([hollali.dev](https://hollali.dev)): proje
 
 - **Fully Responsive** - Seamlessly adapts to all screen sizes
 - **Interactive 3D Globe** - Customer locations on every continent around a HQ marker, with click-to-fly, clustering when zoomed out, day/night textures, and keyboard controls
+- **Interactive 3D Computer** - Selected-work preview on a 3D monitor: click the screen or keyboard to change screenshots, double-click to open the project, idle auto-rotate, opt-in zoom, and arrow-key / typing easter eggs
 - **Dark/Light Mode** - Toggle between themes with smooth transitions
 - **Modern Design** - Clean, minimalist interface with attention to detail
 - **Accessibility First** - WCAG compliant with keyboard navigation support
@@ -148,6 +149,7 @@ const fadeInUp = {
 - **`Contact`** - Contact form with validation
 - **`Footer`** - Social links and additional navigation
 - **`GlobeScene`** - Interactive `react-globe.gl` customer globe (drag to rotate, scroll to zoom, click a city to fly to it, arrow keys / `+` `-` / `R` / `D` shortcuts)
+- **`SelectedWorkScene`** - 3D computer preview for selected work: click the monitor or keyboard to change screenshots, double-click to open the project link, HUD with prev/next counter, power, zoom, and camera reset, idle auto-rotate, crossfading screens, and arrow-key navigation (type `open` for the easter egg)
 
 ### UI Components
 

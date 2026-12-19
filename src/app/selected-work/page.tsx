@@ -353,6 +353,7 @@ export default function SelectedWorkPage({
               images={sceneImages}
               imageInterval={IMAGE_INTERVAL}
               paused={paused}
+              link={link}
             />
           </div>
         </div>
