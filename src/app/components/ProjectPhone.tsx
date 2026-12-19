@@ -106,15 +106,17 @@ interface PhotosAppProps {
   images: string[]
   title: string
   onHome: () => void
+  paused?: boolean
 }
 
-function PhotosApp({ images, title, onHome }: PhotosAppProps) {
+function PhotosApp({ images, title, onHome, paused = false }: PhotosAppProps) {
   return (
     <motion.div layoutId="app-photos" className="absolute inset-0 overflow-hidden bg-black">
       {images.length > 1 ? (
         <ImageCarousel
           images={images}
           alt={title}
+          paused={paused}
           controlsBottomClass="bottom-7"
         />
       ) : (
@@ -515,6 +517,7 @@ export default function ProjectPhone({ project }: ProjectPhoneProps) {
                     images={allImages}
                     title={project.title}
                     onHome={() => setScreen('home')}
+                    paused={locked || !screenOn}
                   />
                 )}
 

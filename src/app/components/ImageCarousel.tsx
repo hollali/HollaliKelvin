@@ -38,9 +38,10 @@ export default function ImageCarousel({
   const [isHovered, setIsHovered] = useState(false)
   const [isFocusWithin, setIsFocusWithin] = useState(false)
   const [isPaused, setIsPaused] = useState(false)
+  const [isDragging, setIsDragging] = useState(false)
   const [reduceMotion, setReduceMotion] = useState(false)
-  const swipeStartX = useRef<number | null>(null)
-  const swipeDeltaX = useRef(0)
+  const swipeStart = useRef<{ x: number; y: number } | null>(null)
+  const swipeDelta = useRef({ x: 0, y: 0 })
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -59,31 +60,37 @@ export default function ImageCarousel({
   }, [images.length])
 
   useEffect(() => {
-    if (isHovered || isFocusWithin || isPaused || paused || reduceMotion || images.length <= 1) return
+    if (isHovered || isFocusWithin || isPaused || isDragging || paused || reduceMotion || images.length <= 1) return
 
     const timer = setInterval(goToNext, autoPlayInterval)
     return () => clearInterval(timer)
-  }, [isHovered, isFocusWithin, isPaused, paused, reduceMotion, images.length, autoPlayInterval, goToNext])
+  }, [isHovered, isFocusWithin, isPaused, isDragging, paused, reduceMotion, images.length, autoPlayInterval, goToNext])
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     // Let the controls handle their own clicks
     if ((e.target as HTMLElement).closest('button, a')) return
-    swipeStartX.current = e.clientX
-    swipeDeltaX.current = 0
+    swipeStart.current = { x: e.clientX, y: e.clientY }
+    swipeDelta.current = { x: 0, y: 0 }
+    setIsDragging(true)
   }
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (swipeStartX.current === null) return
-    swipeDeltaX.current = e.clientX - swipeStartX.current
+    if (!swipeStart.current) return
+    swipeDelta.current = {
+      x: e.clientX - swipeStart.current.x,
+      y: e.clientY - swipeStart.current.y,
+    }
   }
 
   const endSwipe = () => {
-    if (swipeStartX.current === null) return
-    const delta = swipeDeltaX.current
-    swipeStartX.current = null
-    swipeDeltaX.current = 0
-    if (Math.abs(delta) < SWIPE_THRESHOLD) return
-    if (delta < 0) goToNext()
+    setIsDragging(false)
+    if (!swipeStart.current) return
+    const { x, y } = swipeDelta.current
+    swipeStart.current = null
+    swipeDelta.current = { x: 0, y: 0 }
+    // Ignore taps, vertical scrolling, and diagonal gestures
+    if (Math.abs(x) < SWIPE_THRESHOLD || Math.abs(x) < Math.abs(y)) return
+    if (x < 0) goToNext()
     else goToPrev()
   }
 
@@ -130,15 +137,16 @@ export default function ImageCarousel({
       }}
       onPointerDown={(e) => {
         handlePointerDown(e)
-        if (swipeStartX.current !== null) {
+        if (swipeStart.current) {
           e.currentTarget.setPointerCapture(e.pointerId)
         }
       }}
       onPointerMove={handlePointerMove}
       onPointerUp={endSwipe}
       onPointerCancel={() => {
-        swipeStartX.current = null
-        swipeDeltaX.current = 0
+        setIsDragging(false)
+        swipeStart.current = null
+        swipeDelta.current = { x: 0, y: 0 }
       }}
     >
       {/* Images */}

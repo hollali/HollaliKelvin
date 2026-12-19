@@ -17,6 +17,7 @@ Personal portfolio of Hollali Kelvin ([hollali.dev](https://hollali.dev)): proje
 - **Fully Responsive** - Seamlessly adapts to all screen sizes
 - **Interactive 3D Globe** - Customer locations on every continent around a HQ marker, with click-to-fly, clustering when zoomed out, day/night textures, and keyboard controls
 - **Interactive 3D Computer** - Selected-work preview on a 3D monitor: click the screen or keyboard to change screenshots, double-click to open the project, idle auto-rotate, opt-in zoom, and arrow-key / typing easter eggs
+- **Interactive 3D Laptop** - Projects page renders web projects as a standalone gaming laptop in 3D: aspect-preserved screenshots on screen, animated RGB keyboard/underglow with mode cycling, spinning fans, an in-screen details terminal, and orbit controls
 - **Dark/Light Mode** - Toggle between themes with smooth transitions
 - **Modern Design** - Clean, minimalist interface with attention to detail
 - **Accessibility First** - WCAG compliant with keyboard navigation support
@@ -144,7 +145,7 @@ const fadeInUp = {
 - **`Header`** - Navigation with theme toggle
 - **`Hero`** - Landing section with animated introduction
 - **`About`** - Personal information and skills showcase
-- **`Projects`** - Portfolio projects with filtering; mobile projects render as an interactive iPhone mockup
+- **`Projects`** - Portfolio projects with filtering; web projects render as a standalone 3D gaming laptop and mobile projects as an interactive iPhone mockup
 - **`Blog`** - Responsive article listing and post pages with a 3-column desktop reading layout (sticky TOC, centered prose, share/meta rail), related posts, and a sticky progress bar
 - **`Contact`** - Contact form with validation
 - **`Footer`** - Social links and additional navigation
@@ -160,6 +161,7 @@ const fadeInUp = {
 - **`ThemeToggle`** - Dark/light mode switcher
 - **`TableOfContents`** - Blog TOC with active-section tracking, progress counter, and nested headings
 - **`ProjectPhone`** - Interactive iPhone mockup for mobile projects: Apple-style lock screen (tap or swipe up to unlock), home screen with app grid, a working power button (screen off / wake), apps that zoom out of their icons, a full-screen screenshot viewer for project images, and an interactive terminal (`help`, `ls`, `cat`, `stack`, `github`, `demo`, `clear`, `exit`). Glass/bezel frame and pointer tilt, disabled with `prefers-reduced-motion`
+- **`ProjectLaptop`** - Standalone 3D gaming laptop for web projects with animated RGB keyboard modes, spinning fans, an in-screen details terminal, and click-to-open project links
 - **`ImageCarousel`** - Auto-advancing project images with full manual control: swipe/drag (touch, pen, mouse), prev/next arrows, dot indicators, pause/resume, and arrow-key navigation
 - **`BlogMetaBar`** - Sticky post bar with reading progress, copy link, and back-to-top
 - **`CopyButton`** - Copies code blocks to the clipboard
@@ -248,7 +250,7 @@ Sanity API routes send `Cache-Control: no-store`, so client-side refreshes alway
 | `npm start`          | Start production server   |
 | `npm run lint`       | Run ESLint                |
 | `npm run type-check` | Run TypeScript checks     |
-| `npm test`           | Run Playwright smoke tests |
+| `npm test`           | Run Playwright tests (smoke + carousel) |
 
 ---
 

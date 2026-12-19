@@ -6,7 +6,7 @@ import { getProjects } from '@/contents/projects'
 import type { Project } from '@/types'
 import { motion } from 'framer-motion'
 import ProjectPhone from '../components/ProjectPhone'
-import TerminalCard from '../components/TerminalCard'
+import ProjectLaptop from '../components/ProjectLaptop'
 import AmbientBackground from '../components/AmbientBackground'
 import { techColors, isMobileProject } from '@/lib/constants'
 import MiniScenePanel from '../components/three/MiniScenePanel'
@@ -251,7 +251,7 @@ export default function ProjectsClient({ initial }: { initial?: Project[] }) {
                 {isMobileProject(project.technologies) ? (
                   <ProjectPhone project={project} />
                 ) : (
-                  <TerminalCard project={project} />
+                  <ProjectLaptop project={project} />
                 )}
               </motion.div>
             ))}
