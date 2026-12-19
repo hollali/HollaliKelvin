@@ -380,93 +380,139 @@ summary:focus-visible,
   }
 }
 
-/* iPhone 16 Card Styles */
+/* iPhone Card Styles */
 .iphone-frame {
   --iphone-width: 260px;
   position: relative;
   width: var(--iphone-width);
   aspect-ratio: 9 / 19.5;
-  background: #1a1a1a;
-  border-radius: 40px;
-  border: 2px solid #2a2a2a;
-  overflow: hidden;
-  box-shadow: 
-    0 0 0 1px #333,
-    0 10px 40px rgba(0, 0, 0, 0.5),
-    inset 0 0 20px rgba(0, 0, 0, 0.3);
-  transition: all 0.3s ease;
+  padding: 3px;
+  border-radius: 44px;
+  background: linear-gradient(
+    150deg,
+    #8f8f93 0%,
+    #3d3d41 12%,
+    #1a1a1d 30%,
+    #0b0b0d 48%,
+    #101012 56%,
+    #303034 78%,
+    #707074 92%,
+    #9c9ca0 100%
+  );
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.45),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.8),
+    0 30px 70px -20px rgba(0, 0, 0, 0.85),
+    0 14px 34px -10px rgba(0, 0, 0, 0.6);
+  transition: box-shadow 0.3s ease;
 }
 
 .iphone-frame:hover {
-  border-color: var(--terminal-accent);
-  box-shadow: 
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.5),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.8),
     0 0 0 1px var(--terminal-accent),
-    0 15px 50px rgba(0, 0, 0, 0.6),
-    0 0 30px color-mix(in srgb, var(--terminal-accent) 20%, transparent),
-    inset 0 0 20px rgba(0, 0, 0, 0.3);
-  transform: translateY(-8px);
+    0 0 34px color-mix(in srgb, var(--terminal-accent) 22%, transparent),
+    0 30px 70px -20px rgba(0, 0, 0, 0.85);
 }
 
 .iphone-screen {
-  position: absolute;
-  top: 3px;
-  left: 3px;
-  right: 3px;
-  bottom: 3px;
-  background: var(--color-terminal-surface);
-  border-radius: 37px;
+  position: relative;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
+  border: 3px solid #000;
+  border-radius: 41px;
+  background: #000;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.iphone-glare {
+  position: absolute;
+  inset: 3px;
+  z-index: 50;
+  border-radius: 41px;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(255, 255, 255, 0.05) 16%,
+    transparent 34%,
+    transparent 72%,
+    rgba(255, 255, 255, 0.04) 100%
+  );
+  mix-blend-mode: screen;
 }
 
 .dynamic-island {
   position: absolute;
-  top: 8px;
+  top: 9px;
   left: 50%;
   transform: translateX(-50%);
-  width: 70px;
-  height: 18px;
+  width: 74px;
+  height: 20px;
   background: #000;
-  border-radius: 12px;
-  z-index: 10;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+  border-radius: 999px;
+  z-index: 40;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.07),
+    0 0 8px rgba(0, 0, 0, 0.6);
+}
+
+.dynamic-island::after {
+  content: '';
+  position: absolute;
+  right: 7px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #24344d 0%, #0a0e14 55%, #000 100%);
+  box-shadow: 0 0 2px rgba(90, 150, 255, 0.4);
 }
 
 .iphone-button {
   position: absolute;
-  background: #2a2a2a;
   z-index: 5;
+  background: linear-gradient(90deg, #454548, #17171a);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 1px 2px rgba(0, 0, 0, 0.6);
 }
 
 .iphone-button-power {
-  right: -2px;
-  top: 30%;
-  width: 2px;
-  height: 40px;
-  border-radius: 0 2px 2px 0;
+  right: -3px;
+  top: 28%;
+  width: 3px;
+  height: 48px;
+  border-radius: 0 3px 3px 0;
+  background: linear-gradient(270deg, #454548, #17171a);
 }
 
 .iphone-button-volume-up {
-  left: -2px;
-  top: 25%;
-  width: 2px;
-  height: 25px;
-  border-radius: 2px 0 0 2px;
+  left: -3px;
+  top: 23%;
+  width: 3px;
+  height: 28px;
+  border-radius: 3px 0 0 3px;
 }
 
 .iphone-button-volume-down {
-  left: -2px;
-  top: 35%;
-  width: 2px;
-  height: 25px;
-  border-radius: 2px 0 0 2px;
+  left: -3px;
+  top: 34%;
+  width: 3px;
+  height: 28px;
+  border-radius: 3px 0 0 3px;
 }
 
 .iphone-button-action {
-  left: -2px;
-  top: 45%;
-  width: 2px;
-  height: 20px;
-  border-radius: 2px 0 0 2px;
+  left: -3px;
+  top: 44%;
+  width: 3px;
+  height: 22px;
+  border-radius: 3px 0 0 3px;
+  background: linear-gradient(90deg, #5a5a5e, #1d1d20);
 }
 
 /* Responsive adjustments */

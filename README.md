@@ -143,7 +143,7 @@ const fadeInUp = {
 - **`Header`** - Navigation with theme toggle
 - **`Hero`** - Landing section with animated introduction
 - **`About`** - Personal information and skills showcase
-- **`Projects`** - Portfolio projects with filtering
+- **`Projects`** - Portfolio projects with filtering; mobile projects render as an interactive iPhone mockup
 - **`Blog`** - Responsive article listing and post pages with a 3-column desktop reading layout (sticky TOC, centered prose, share/meta rail), related posts, and a sticky progress bar
 - **`Contact`** - Contact form with validation
 - **`Footer`** - Social links and additional navigation
@@ -157,6 +157,8 @@ const fadeInUp = {
 - **`Form`** - Input fields with validation
 - **`ThemeToggle`** - Dark/light mode switcher
 - **`TableOfContents`** - Blog TOC with active-section tracking, progress counter, and nested headings
+- **`ProjectPhone`** - Interactive iPhone mockup for mobile projects: Apple-style lock screen (tap or swipe up to unlock), home screen with app grid, full-screen photo and terminal apps with a home gesture, glass/bezel frame, and pointer tilt (disabled with `prefers-reduced-motion`)
+- **`ImageCarousel`** - Auto-advancing project images with full manual control: swipe/drag (touch, pen, mouse), prev/next arrows, dot indicators, pause/resume, and arrow-key navigation
 - **`BlogMetaBar`** - Sticky post bar with reading progress, copy link, and back-to-top
 - **`CopyButton`** - Copies code blocks to the clipboard
 
