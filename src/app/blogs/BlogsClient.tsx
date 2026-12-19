@@ -56,7 +56,7 @@ export default function BlogsClient({ initial }: { initial?: Blog[] }) {
       {/* Header */}
       <section className="relative overflow-hidden pt-14 pb-8 md:pt-20 md:pb-10">
         <AmbientBackground />
-        <div className="relative z-10 max-w-5xl mx-auto px-4 grid gap-6 lg:grid-cols-[1fr_320px] lg:items-center">
+        <div className="relative z-10 max-w-6xl mx-auto px-4 grid gap-6 lg:grid-cols-[1fr_320px] lg:items-center">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
@@ -85,7 +85,7 @@ export default function BlogsClient({ initial }: { initial?: Blog[] }) {
         </div>
       </section>
 
-      <div className="max-w-5xl mx-auto px-4">
+      <div className="max-w-6xl mx-auto px-4">
         {/* Tag filter */}
         {!loading && allTags.length > 0 && (
           <div className="flex flex-wrap gap-1.5 mb-8">
@@ -115,7 +115,7 @@ export default function BlogsClient({ initial }: { initial?: Blog[] }) {
         )}
 
         {loading ? (
-          <div className="space-y-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
             {[1, 2, 3, 4, 5, 6].map((i) => (
               <div key={i} className="terminal-card animate-pulse">
                 <div className="h-4 bg-[#1a1a1a] w-56 mb-2" />
@@ -159,7 +159,7 @@ export default function BlogsClient({ initial }: { initial?: Blog[] }) {
                     <h2 className="text-lg md:text-2xl font-bold text-terminal-text mb-2 group-hover:text-[var(--terminal-accent)] transition-colors">
                       {featured.title}
                     </h2>
-                    <p className="text-xs md:text-sm text-terminal-subtle leading-relaxed mb-4 max-w-2xl line-clamp-2">
+                    <p className="text-xs md:text-sm text-terminal-subtle leading-relaxed mb-4 line-clamp-2">
                       {featured.excerpt}
                     </p>
                     <div className="flex flex-wrap items-center gap-4 text-[10px] text-terminal-subtle">
@@ -187,7 +187,7 @@ export default function BlogsClient({ initial }: { initial?: Blog[] }) {
             )}
 
             {/* Rest */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
               {rest.map((blog, idx) => (
                 <motion.div
                   key={blog.slug}

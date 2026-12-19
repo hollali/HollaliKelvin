@@ -19,6 +19,7 @@ Personal portfolio of Hollali Kelvin ([hollali.dev](https://hollali.dev)): proje
 - **Dark/Light Mode** - Toggle between themes with smooth transitions
 - **Modern Design** - Clean, minimalist interface with attention to detail
 - **Accessibility First** - WCAG compliant with keyboard navigation support
+- **Responsive Blog Reader** - Wide desktop layout with sticky table of contents, capped prose measure, code blocks with copy buttons, and full-width related posts; collapses to a single column on small screens
 
 ### ⚡ **Performance & Tech**
 
@@ -143,7 +144,7 @@ const fadeInUp = {
 - **`Hero`** - Landing section with animated introduction
 - **`About`** - Personal information and skills showcase
 - **`Projects`** - Portfolio projects with filtering
-- **`Blog`** - Article listings and individual post pages
+- **`Blog`** - Responsive article listing and post pages with a 3-column desktop reading layout (sticky TOC, centered prose, share/meta rail), related posts, and a sticky progress bar
 - **`Contact`** - Contact form with validation
 - **`Footer`** - Social links and additional navigation
 - **`GlobeScene`** - Interactive `react-globe.gl` customer globe (drag to rotate, scroll to zoom, click a city to fly to it, arrow keys / `+` `-` / `R` / `D` shortcuts)
@@ -155,6 +156,9 @@ const fadeInUp = {
 - **`Modal`** - Overlay dialogs and popups
 - **`Form`** - Input fields with validation
 - **`ThemeToggle`** - Dark/light mode switcher
+- **`TableOfContents`** - Blog TOC with active-section tracking, progress counter, and nested headings
+- **`BlogMetaBar`** - Sticky post bar with reading progress, copy link, and back-to-top
+- **`CopyButton`** - Copies code blocks to the clipboard
 
 ---
 

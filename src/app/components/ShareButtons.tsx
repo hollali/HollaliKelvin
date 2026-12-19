@@ -6,10 +6,12 @@ import { useState } from 'react'
 interface ShareButtonsProps {
   title: string
   url: string
+  variant?: 'bar' | 'rail'
 }
 
-export default function ShareButtons({ title, url }: ShareButtonsProps) {
+export default function ShareButtons({ title, url, variant = 'bar' }: ShareButtonsProps) {
   const [copied, setCopied] = useState(false)
+  const rail = variant === 'rail'
 
   const shareLinks = [
     {
@@ -30,32 +32,36 @@ export default function ShareButtons({ title, url }: ShareButtonsProps) {
     setTimeout(() => setCopied(false), 2000)
   }
 
-  return (
-    <div className="terminal-card p-3 mt-6">
-      <div className="text-[10px] text-terminal-subtle font-mono mb-2">
-        <span style={{ color: 'var(--terminal-accent)' }}>$</span> ./share --post &ldquo;{title}&rdquo;
-      </div>
-      <div className="flex gap-2">
-        {shareLinks.map((link) => (
-          <a
-            key={link.label}
-            href={link.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="terminal-btn text-[10px] flex items-center gap-1"
-          >
-            <link.icon className="h-3 w-3" />
-            {link.label}
-          </a>
-        ))}
-        <button
-          onClick={copyLink}
-          className="terminal-btn text-[10px] flex items-center gap-1"
+  const buttons = (
+    <>
+      {shareLinks.map((link) => (
+        <a
+          key={link.label}
+          href={link.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`terminal-btn text-[10px] flex items-center gap-1 ${rail ? 'justify-center' : ''}`}
         >
-          {copied ? <FaCheck className="h-3 w-3" /> : <FaLink className="h-3 w-3" />}
-          {copied ? 'Copied!' : 'Copy link'}
-        </button>
+          <link.icon className="h-3 w-3" aria-hidden="true" />
+          {link.label}
+        </a>
+      ))}
+      <button
+        onClick={copyLink}
+        className={`terminal-btn text-[10px] flex items-center gap-1 cursor-pointer ${rail ? 'justify-center' : ''}`}
+      >
+        {copied ? <FaCheck className="h-3 w-3" aria-hidden="true" /> : <FaLink className="h-3 w-3" aria-hidden="true" />}
+        {copied ? 'Copied!' : 'Copy link'}
+      </button>
+    </>
+  )
+
+  return (
+    <div className="terminal-card p-3">
+      <div className="text-[10px] text-terminal-subtle font-mono mb-2 truncate">
+        <span style={{ color: 'var(--terminal-accent)' }}>$</span> ./share --post
       </div>
+      <div className={rail ? 'flex flex-col gap-2' : 'flex flex-wrap gap-2'}>{buttons}</div>
     </div>
   )
 }
