@@ -203,7 +203,7 @@ export default async function BlogPost({ params }: Props) {
             <span className="hidden sm:block h-3 w-px bg-[#2a2a2a]" aria-hidden="true" />
             <span className="flex items-center gap-1">
               <FaCalendarAlt className="h-3 w-3" aria-hidden="true" />
-              {new Date(blog.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+              {new Date(blog.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}
             </span>
             <span className="flex items-center gap-1">
               <FaClock className="h-3 w-3" aria-hidden="true" />
@@ -307,7 +307,7 @@ export default async function BlogPost({ params }: Props) {
                   className="group terminal-card transition-colors h-full"
                 >
                   <div className="text-[10px] text-terminal-subtle font-mono mb-2">
-                    {new Date(rp.date).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: '2-digit' })}
+                    {new Date(rp.date).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: '2-digit', timeZone: 'UTC' })}
                   </div>
                   <div className="text-sm font-mono text-terminal-text mb-2 group-hover:text-[var(--terminal-accent)] transition-colors line-clamp-2">
                     {rp.title}

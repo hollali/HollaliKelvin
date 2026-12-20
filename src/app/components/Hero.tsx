@@ -70,10 +70,9 @@ export default function Hero() {
   const { mode } = useTheme();
   const accent = accentMap[mode] ?? accentMap.green;
   const [visibleBootLines, setVisibleBootLines] = useState(0);
-  const [bootComplete, setBootComplete] = useState<boolean>(() => {
-    if (typeof window === "undefined") return false;
-    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  });
+  // Start false so the server and first client render match; the effect below
+  // skips the boot animation when reduced motion is requested.
+  const [bootComplete, setBootComplete] = useState(false);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {

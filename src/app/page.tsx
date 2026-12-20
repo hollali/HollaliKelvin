@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "hollali@portfolio:~$",
     description: "Hollali Kelvin - Software Engineer, Mobile Developer, and Web Developer.",
+    images: [{ url: "/api/og", width: 1200, height: 630 }],
   },
 };
 

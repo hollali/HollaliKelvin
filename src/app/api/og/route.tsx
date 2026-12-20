@@ -76,6 +76,7 @@ export async function GET(req: NextRequest) {
             marginTop: 'auto',
             fontSize: 16,
             color: '#333',
+            display: 'flex',
           }}
         >
           Hollali &copy; {new Date().getFullYear()}

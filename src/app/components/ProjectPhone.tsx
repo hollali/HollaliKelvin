@@ -514,7 +514,7 @@ export default function ProjectPhone({ project }: ProjectPhoneProps) {
                 {screen === 'photos' && (
                   <PhotosApp
                     key="photos"
-                    images={allImages}
+                    images={allImages.length ? allImages : [coverImage]}
                     title={project.title}
                     onHome={() => setScreen('home')}
                     paused={locked || !screenOn}

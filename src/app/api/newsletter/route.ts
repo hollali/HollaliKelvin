@@ -30,7 +30,10 @@ export async function POST(request: Request) {
       alreadySubscribed = Boolean(existing.data?.id) && !existing.error
 
       if (alreadySubscribed && existing.data?.unsubscribed) {
-        await resend.contacts.update({ email, audienceId, unsubscribed: false })
+        const updated = await resend.contacts.update({ email, audienceId, unsubscribed: false })
+        if (updated.error) {
+          return NextResponse.json({ error: 'Failed to resubscribe' }, { status: 500 })
+        }
       }
     } catch {
       // Contact not found means it is a new subscriber.
@@ -38,7 +41,10 @@ export async function POST(request: Request) {
     }
 
     if (!alreadySubscribed) {
-      await resend.contacts.create({ email, segments: [{ id: audienceId }] })
+      const created = await resend.contacts.create({ email, segments: [{ id: audienceId }] })
+      if (created.error) {
+        return NextResponse.json({ error: 'Failed to subscribe' }, { status: 500 })
+      }
       await sendWelcomeEmail(resend, email)
     }
 

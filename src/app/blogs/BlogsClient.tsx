@@ -13,7 +13,7 @@ import MiniScenePanel from '../components/three/MiniScenePanel'
 const PER_PAGE = 10
 
 function formatDate(date: string) {
-  return new Date(date).toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' })
+  return new Date(date).toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric', timeZone: 'UTC' })
 }
 
 export default function BlogsClient({ initial }: { initial?: Blog[] }) {
@@ -47,6 +47,12 @@ export default function BlogsClient({ initial }: { initial?: Blog[] }) {
         setLoading(false)
       })
       .catch(() => setLoading(false))
+  }, [])
+
+  // Tag links elsewhere (e.g. on a blog post) navigate to /blogs?tag=...
+  useEffect(() => {
+    const tag = new URLSearchParams(window.location.search).get('tag')
+    if (tag) setActiveTag(tag)
   }, [])
 
   const [featured, ...rest] = paged
@@ -200,7 +206,7 @@ export default function BlogsClient({ initial }: { initial?: Blog[] }) {
                     className="group block terminal-card h-full transition-colors"
                   >
                     <div className="text-[10px] text-terminal-subtle font-mono mb-2">
-                      {new Date(blog.date).toLocaleDateString('en-US', { month: 'short', day: '2-digit' })}
+                      {new Date(blog.date).toLocaleDateString('en-US', { month: 'short', day: '2-digit', timeZone: 'UTC' })}
                     </div>
                     <div className="text-sm text-terminal-text mb-1 font-mono group-hover:text-[var(--terminal-accent)] transition-colors line-clamp-1">
                       {blog.title}

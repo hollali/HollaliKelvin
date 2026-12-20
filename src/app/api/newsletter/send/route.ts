@@ -98,15 +98,16 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Missing blog slug' }, { status: 400 })
   }
 
-  const post = await client.fetch<BlogPost | null>(
+  // Bypass Sanity's CDN: a webhook fires right after publish, before the CDN
+  // has the new document, which would 404 here and skip the email.
+  const post = await client.withConfig({ useCdn: false }).fetch<BlogPost | null>(
     `*[_type == "blog" && slug.current == $slug][0] {
       title,
       excerpt,
       date,
       "slug": slug.current
     }`,
-    { slug },
-    { next: { revalidate: 0 } }
+    { slug }
   )
 
   if (!post) {

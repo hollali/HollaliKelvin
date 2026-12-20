@@ -1,5 +1,5 @@
 "use client"
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { motion } from "framer-motion"
 import SectionHeading from "./SectionHeading"
 
@@ -9,6 +9,19 @@ export default function Newsletter() {
   const [email, setEmail] = useState("")
   const [status, setStatus] = useState<SubscribeStatus>("idle")
   const [error, setError] = useState("")
+  const resetTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+
+  useEffect(() => {
+    return () => {
+      if (resetTimer.current) clearTimeout(resetTimer.current)
+    }
+  }, [])
+
+  // One shared reset timer, so a stale one can't re-enable the form mid-request
+  const scheduleReset = () => {
+    if (resetTimer.current) clearTimeout(resetTimer.current)
+    resetTimer.current = setTimeout(() => setStatus("idle"), 4000)
+  }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -27,11 +40,11 @@ export default function Newsletter() {
       }
       setStatus("success")
       setEmail("")
-      setTimeout(() => setStatus("idle"), 4000)
+      scheduleReset()
     } catch (err) {
       setError(err instanceof Error ? err.message : "Subscription failed")
       setStatus("error")
-      setTimeout(() => setStatus("idle"), 4000)
+      scheduleReset()
     }
   }
 

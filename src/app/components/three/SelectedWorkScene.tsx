@@ -90,6 +90,7 @@ function Monitor({
   const group = useRef<Group>(null);
   const topMaterial = useRef<MeshBasicMaterial>(null);
   const shown = useRef(index);
+  const target = useRef(index);
   const fade = useRef(1);
   const hovered = useRef(false);
   const clickTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -124,10 +125,16 @@ function Monitor({
       );
     }
 
+    // Restart the crossfade whenever the requested slide changes
+    if (target.current !== index) {
+      target.current = index;
+      fade.current = 0;
+    }
+
     if (fade.current < 1) {
       fade.current = Math.min(1, fade.current + delta / 0.4);
       if (topMaterial.current) topMaterial.current.opacity = fade.current;
-      if (fade.current >= 1) shown.current = index;
+      if (fade.current >= 1) shown.current = target.current;
     }
   });
 

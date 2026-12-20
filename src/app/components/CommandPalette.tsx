@@ -137,7 +137,7 @@ export default function CommandPalette() {
   const onKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === 'ArrowDown') {
       e.preventDefault()
-      setSelectedIdx((prev) => Math.min(prev + 1, results.length - 1))
+      setSelectedIdx((prev) => Math.max(0, Math.min(prev + 1, results.length - 1)))
     } else if (e.key === 'ArrowUp') {
       e.preventDefault()
       setSelectedIdx((prev) => Math.max(prev - 1, 0))

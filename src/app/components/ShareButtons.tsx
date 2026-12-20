@@ -26,10 +26,14 @@ export default function ShareButtons({ title, url, variant = 'bar' }: ShareButto
     },
   ]
 
-  const copyLink = () => {
-    navigator.clipboard.writeText(url)
-    setCopied(true)
-    setTimeout(() => setCopied(false), 2000)
+  const copyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(url)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    } catch {
+      // Clipboard access can fail on insecure origins; don't claim success.
+    }
   }
 
   const buttons = (

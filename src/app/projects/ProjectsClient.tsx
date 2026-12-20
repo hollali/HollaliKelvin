@@ -20,8 +20,18 @@ function slugify(title: string) {
   return title.toLowerCase().replace(/\s+/g, '-')
 }
 
+// Sanity documents are not guaranteed to have every field populated.
+function normalizeProjects(list: Project[]): Project[] {
+  return list.map((project) => ({
+    ...project,
+    title: project.title ?? '',
+    description: project.description ?? '',
+    technologies: project.technologies ?? [],
+  }))
+}
+
 export default function ProjectsClient({ initial }: { initial?: Project[] }) {
-  const [projects, setProjects] = useState<Project[]>(initial ?? [])
+  const [projects, setProjects] = useState<Project[]>(() => normalizeProjects(initial ?? []))
   const [loading, setLoading] = useState(initial === undefined)
   const [filter, setFilter] = useState<string | null>(null)
   const [kind, setKind] = useState<ProjectKind>('all')
@@ -32,7 +42,7 @@ export default function ProjectsClient({ initial }: { initial?: Project[] }) {
   useEffect(() => {
     getProjects()
       .then((data) => {
-        setProjects(data)
+        setProjects(normalizeProjects(data))
         setLoading(false)
       })
       .catch(() => setLoading(false))

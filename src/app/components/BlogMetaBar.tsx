@@ -65,6 +65,7 @@ export default function BlogMetaBar({ slug, title, url }: BlogMetaBarProps) {
         visible ? 'translate-y-0' : '-translate-y-full pointer-events-none'
       }`}
       aria-hidden={!visible}
+      inert={!visible}
     >
       <div className="border-b border-[#2a2a2a] bg-[#0a0a0a]/95 backdrop-blur px-4 py-2">
         <div className="max-w-7xl mx-auto flex items-center gap-3 text-[10px] font-mono">
