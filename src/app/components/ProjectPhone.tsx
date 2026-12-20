@@ -43,10 +43,9 @@ interface AppIconProps {
   gradient: string
   onClick?: () => void
   href?: string
-  layoutId?: string
 }
 
-function AppIcon({ label, icon: Icon, gradient, onClick, href, layoutId }: AppIconProps) {
+function AppIcon({ label, icon: Icon, gradient, onClick, href }: AppIconProps) {
   const inner = (
     <>
       <span
@@ -78,7 +77,6 @@ function AppIcon({ label, icon: Icon, gradient, onClick, href, layoutId }: AppIc
 
   return (
     <motion.button
-      layoutId={layoutId}
       type="button"
       onClick={onClick}
       className={`${className} cursor-pointer`}
@@ -111,7 +109,7 @@ interface PhotosAppProps {
 
 function PhotosApp({ images, title, onHome, paused = false }: PhotosAppProps) {
   return (
-    <motion.div layoutId="app-photos" className="absolute inset-0 overflow-hidden bg-black">
+    <motion.div className="absolute inset-0 overflow-hidden bg-black">
       {images.length > 1 ? (
         <ImageCarousel
           images={images}
@@ -260,7 +258,6 @@ function TerminalApp({ project, slug, onHome }: TerminalAppProps) {
 
   return (
     <motion.div
-      layoutId="app-terminal"
       className="absolute inset-0 flex flex-col bg-[#0b0b0c]"
     >
       <div
@@ -468,14 +465,12 @@ export default function ProjectPhone({ project }: ProjectPhoneProps) {
                           label="Photos"
                           icon={FaImage}
                           gradient="from-amber-300 via-rose-400 to-fuchsia-500"
-                          layoutId="app-photos"
                           onClick={() => setScreen('photos')}
                         />
                         <AppIcon
                           label="Terminal"
                           icon={FaTerminal}
                           gradient="from-neutral-700 to-neutral-950"
-                          layoutId="app-terminal"
                           onClick={() => setScreen('info')}
                         />
                         {project.githubLink && (
