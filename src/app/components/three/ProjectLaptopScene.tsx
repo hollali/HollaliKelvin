@@ -38,6 +38,61 @@ const TEXTURE_WIDTH = 1024;
 const TEXTURE_HEIGHT = 588;
 const MONO_FONT = "ui-monospace, SFMono-Regular, Menlo, monospace";
 
+// Staggered rows so the highlighted WASD keys sit under their own letters.
+const KEY_ROWS = [
+  " 1234567890-=",
+  "  qwertyuiop",
+  "  asdfghjkl;",
+  "   zxcvbnm,.",
+];
+
+const keyLabelCache = new Map<string, CanvasTexture>();
+
+function keyLabelTexture(label: string): CanvasTexture | null {
+  const cached = keyLabelCache.get(label);
+  if (cached) return cached;
+
+  const size = 64;
+  const canvas = document.createElement("canvas");
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  ctx.clearRect(0, 0, size, size);
+  ctx.font = `bold 42px ${MONO_FONT}`;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.lineJoin = "round";
+  // Dark outline keeps the legend legible on every RGB colour.
+  ctx.lineWidth = 6;
+  ctx.strokeStyle = "rgba(0, 0, 0, 0.8)";
+  ctx.strokeText(label.toUpperCase(), size / 2, size / 2 + 2);
+  ctx.fillStyle = "#ffffff";
+  ctx.fillText(label.toUpperCase(), size / 2, size / 2 + 2);
+
+  const texture = new CanvasTexture(canvas);
+  texture.colorSpace = SRGBColorSpace;
+  texture.anisotropy = 4;
+  texture.needsUpdate = true;
+  keyLabelCache.set(label, texture);
+  return texture;
+}
+
+function KeyLabel({ label, x, z }: { label: string; x: number; z: number }) {
+  const texture = useMemo(
+    () => (typeof document === "undefined" ? null : keyLabelTexture(label)),
+    [label]
+  );
+  if (!texture) return null;
+  return (
+    <mesh position={[x, 0.056, z]} rotation={[-Math.PI / 2, 0, 0]} raycast={() => null}>
+      <planeGeometry args={[0.16, 0.13]} />
+      <meshBasicMaterial map={texture} transparent depthWrite={false} toneMapped={false} />
+    </mesh>
+  );
+}
+
 interface TerminalContent {
   title: string;
   description: string;
@@ -428,14 +483,19 @@ function Laptop({
           Array.from({ length: 12 }).map((__, col) => {
             const isWasd =
               (row === 1 && col === 3) || (row === 2 && col >= 2 && col <= 4);
+            const x = -1.265 + col * 0.23;
+            const z = 0.16 + row * 0.2;
+            const label = KEY_ROWS[row]?.[col]?.trim() ?? "";
             return (
-              <mesh
-                key={`${row}-${col}`}
-                position={[-1.265 + col * 0.23, 0.048, 0.16 + row * 0.2]}
-                material={isWasd ? materials.wasd : materials.rows[row]}
-              >
-                <boxGeometry args={[0.19, 0.012, 0.16]} />
-              </mesh>
+              <group key={`${row}-${col}`}>
+                <mesh
+                  position={[x, 0.048, z]}
+                  material={isWasd ? materials.wasd : materials.rows[row]}
+                >
+                  <boxGeometry args={[0.19, 0.012, 0.16]} />
+                </mesh>
+                {label && <KeyLabel label={label} x={x} z={z} />}
+              </group>
             );
           })
         )}

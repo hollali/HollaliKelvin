@@ -146,7 +146,7 @@ const fadeInUp = {
 - **`Hero`** - Landing section with animated introduction
 - **`About`** - Personal information and skills showcase
 - **`Projects`** - Portfolio projects with filtering; web projects render as a standalone 3D gaming laptop and mobile projects as an interactive iPhone mockup
-- **`Blog`** - Responsive article listing and post pages with a 3-column desktop reading layout (sticky TOC, centered prose, share/meta rail), related posts, and a sticky progress bar
+- **`Blog`** - Responsive article listing and post pages with a 3-column desktop reading layout (sticky TOC, centered prose, share/meta rail), related posts, a sticky progress bar, and tag filtering (click a tag or open `/blogs?tag=...`)
 - **`Contact`** - Contact form with validation
 - **`Footer`** - Social links and additional navigation
 - **`GlobeScene`** - Interactive `react-globe.gl` customer globe (drag to rotate, scroll to zoom, click a city to fly to it, arrow keys / `+` `-` / `R` / `D` shortcuts)
@@ -161,7 +161,7 @@ const fadeInUp = {
 - **`ThemeToggle`** - Dark/light mode switcher
 - **`TableOfContents`** - Blog TOC with active-section tracking, progress counter, and nested headings
 - **`ProjectPhone`** - Interactive iPhone mockup for mobile projects: Apple-style lock screen (tap or swipe up to unlock), home screen with app grid, a working power button (screen off / wake), apps that zoom out of their icons, a full-screen screenshot viewer for project images, and an interactive terminal (`help`, `ls`, `cat`, `stack`, `github`, `demo`, `clear`, `exit`). Glass/bezel frame and pointer tilt, disabled with `prefers-reduced-motion`
-- **`ProjectLaptop`** - Standalone 3D gaming laptop for web projects with animated RGB keyboard modes, spinning fans, an in-screen details terminal, and click-to-open project links
+- **`ProjectLaptop`** - Standalone 3D gaming laptop for web projects with labeled keycaps (QWERTY rows, WASD highlighted), animated RGB keyboard modes, spinning fans, an in-screen details terminal, and click-to-open project links
 - **`ImageCarousel`** - Auto-advancing project images with full manual control: swipe/drag (touch, pen, mouse), prev/next arrows, dot indicators, pause/resume, and arrow-key navigation
 - **`BlogMetaBar`** - Sticky post bar with reading progress, copy link, and back-to-top
 - **`CopyButton`** - Copies code blocks to the clipboard
@@ -222,6 +222,8 @@ The contact form (`/api/contact`) and newsletter (`/api/newsletter`) send email 
 
 Page metadata is defined with Next.js `metadata` exports in `src/app/layout.tsx` and each page. Set `NEXT_PUBLIC_SITE_URL` for canonical URLs, the sitemap, and the RSS feed.
 
+Open Graph / Twitter card images are rendered on demand by `/api/og` (`?title=` customizes the text), which is referenced from the root metadata and blog post metadata.
+
 Google Search Console site verification is served from `public/google2e9719c9585ab664.html` (HTML file method); keep that file in place after verifying, and submit `https://<your-domain>/sitemap.xml` in Search Console.
 
 ---
@@ -232,6 +234,7 @@ Google Search Console site verification is served from `public/google2e9719c9585
 | ------------------------ | -------------------------------------------- |
 | `/api/sanity/projects`   | Published Sanity projects (`?featured=true` supported) |
 | `/api/sanity/blogs`      | Published Sanity blogs (`?slug` / `?tag` supported) |
+| `/api/og`                | Generated Open Graph image (`?title=` optional, edge runtime) |
 | `/api/revalidate`        | Webhook endpoint for on-demand revalidation  |
 | `/api/contact`           | Contact form delivery via Resend             |
 | `/api/newsletter`        | Newsletter signup                            |
