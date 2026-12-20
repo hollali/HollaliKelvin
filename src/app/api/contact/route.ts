@@ -1,27 +1,16 @@
 import { Resend } from 'resend'
 import { NextResponse } from 'next/server'
+import { getClientIp, rateLimit } from '@/lib/rate-limit'
+import { reportError } from '@/lib/report-error'
 
 const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null
 
 const WINDOW_MS = 10 * 60 * 1000
 const MAX_PER_WINDOW = 5
-const ipHits = new Map<string, { count: number; resetAt: number }>()
 
-function getClientIp(request: Request) {
-  const forwarded = request.headers.get('x-forwarded-for')
-  if (forwarded) return forwarded.split(',')[0].trim()
-  return request.headers.get('x-real-ip') || 'unknown'
-}
-
-function isRateLimited(ip: string) {
-  const now = Date.now()
-  const hit = ipHits.get(ip)
-  if (!hit || hit.resetAt <= now) {
-    ipHits.set(ip, { count: 1, resetAt: now + WINDOW_MS })
-    return false
-  }
-  hit.count += 1
-  return hit.count > MAX_PER_WINDOW
+// Collapse CR/LF so user input cannot inject extra email headers.
+function oneLine(value: string) {
+  return value.replace(/[\r\n]+/g, ' ').trim()
 }
 
 function isValidEmail(email: string) {
@@ -29,7 +18,12 @@ function isValidEmail(email: string) {
 }
 
 export async function POST(request: Request) {
-  if (isRateLimited(getClientIp(request))) {
+  const limit = await rateLimit(
+    `contact:${getClientIp(request)}`,
+    MAX_PER_WINDOW,
+    WINDOW_MS
+  )
+  if (!limit.success) {
     return NextResponse.json({ error: 'Too many messages — try again later.' }, { status: 429 })
   }
 
@@ -64,29 +58,35 @@ export async function POST(request: Request) {
   }
 
   const clean = {
-    name: name.trim(),
+    name: oneLine(name),
     email: email.trim(),
-    subject: typeof subject === 'string' ? subject.trim() : '',
+    subject: typeof subject === 'string' ? oneLine(subject) : '',
     message: message.trim(),
   }
+  const safeName = clean.name.replace(/[<>&"]/g, '')
 
   try {
     const result = await resend.emails.send({
-      from: 'Portfolio Contact <onboarding@resend.dev>',
+      from: 'Portfolio Contact <contact@hollali.dev>',
       to: process.env.CONTACT_EMAIL || 'dheztinykartel@gmail.com',
       replyTo: clean.email,
-      subject: clean.subject ? `${clean.subject} — ${clean.name}` : `Portfolio Contact from ${clean.name}`,
+      subject: clean.subject
+        ? `${clean.subject} — ${safeName}`
+        : `Portfolio Contact from ${safeName}`,
       text: `Name: ${clean.name}\nEmail: ${clean.email}${clean.subject ? `\nSubject: ${clean.subject}` : ''}\n\nMessage:\n${clean.message}`,
     })
 
     if (result.error) {
-      console.error('Resend error:', result.error)
+      await reportError(new Error(result.error.message), {
+        scope: 'contact-email',
+        resendError: result.error,
+      })
       return NextResponse.json({ error: 'Failed to send message' }, { status: 500 })
     }
 
     return NextResponse.json({ success: true })
   } catch (err) {
-    console.error('Contact send failed:', err)
+    await reportError(err, { scope: 'contact-email' })
     return NextResponse.json({ error: 'Failed to send message' }, { status: 500 })
   }
 }

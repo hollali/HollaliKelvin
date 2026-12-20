@@ -173,15 +173,16 @@ export default function SelectedWorkPage({
     });
   };
 
+  const currentProject = projects[selectedProjectIndex];
+
   useGSAP(() => {
+    if (!currentProject) return;
     gsap.fromTo(
       ".animatedText",
       { opacity: 0 },
       { opacity: 1, duration: 0.6, stagger: 0.12, ease: "power2.inOut" }
     );
-  }, [selectedProjectIndex]);
-
-  const currentProject = projects[selectedProjectIndex];
+  }, [selectedProjectIndex, currentProject]);
 
   const sceneImages = useMemo(() => {
     if (!currentProject) return ["/3d/screen.webp"];
@@ -327,7 +328,7 @@ export default function SelectedWorkPage({
                     className="terminal-btn flex h-9 w-9 items-center justify-center p-0"
                     onClick={() => handleNavigation("previous")}
                   >
-                    <Image src="/assets/left-arrow.png" alt="" width={14} height={14} className="w-3.5" />
+                    <Image src="/assets/left-arrow.png" alt="" width={14} height={14} className="w-3.5 h-3.5" />
                   </button>
                   <button
                     type="button"
@@ -340,7 +341,7 @@ export default function SelectedWorkPage({
                       alt=""
                       width={14}
                       height={14}
-                      className="w-3.5"
+                      className="w-3.5 h-3.5"
                     />
                   </button>
                 </div>

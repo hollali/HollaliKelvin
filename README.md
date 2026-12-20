@@ -200,17 +200,26 @@ The contact form (`/api/contact`) and newsletter (`/api/newsletter`) send email 
 
 - **Locally**: set `RESEND_API_KEY` and `CONTACT_EMAIL` in `.env.local`, then restart the dev server (env changes are not hot-reloaded). `.env.local` is gitignored, so keys never reach the repo.
 - **Production**: add the same variables in Netlify (**Site configuration → Environment variables**). Without a key the routes run in demo mode and report success without sending anything.
-- **Sending domain**: until a domain is verified in Resend, mail can only be delivered to the Resend account owner's address, and the contact route sends from `onboarding@resend.dev`. Verify a domain in Resend, then set `NEWSLETTER_FROM` and update the `from` address in `src/app/api/contact/route.ts` to send anywhere.
+- **Sending domain**: `hollali.dev` is verified in Resend, so `NEWSLETTER_FROM` and the contact route send from that domain (`hello@` and `contact@`). Without a verified domain, mail can only be delivered to the Resend account owner's address.
+- **Deliverability**: `_dmarc.hollali.dev` currently publishes `v=DMARC1; p=none;`. After watching reports for a while, tighten it to `p=quarantine`. Adding a `rua=` address to that record gives you aggregate reports.
 
 ### Newsletter
 
-`/api/newsletter` adds the email to a Resend audience named **Portfolio Subscribers** (created on first use) and sends a welcome email. Repeat signups are ignored, and unsubscribed contacts are re-subscribed.
+Subscribing is a **double opt-in** flow:
 
-`/api/newsletter/send` is the webhook endpoint for new blog posts. It looks the post up in Sanity, renders the email, and sends a Resend broadcast to the audience. Each broadcast is named `Blog: <slug>`, which acts as an idempotency key so re-publishing a post never emails subscribers twice.
+1. `POST /api/newsletter` validates the address and emails a confirmation link (signed HMAC token, valid 24 hours). No contact is created yet.
+2. `GET /api/newsletter/confirm?token=...` verifies the token, adds the email to a Resend audience named **Portfolio Subscribers** (created on first use), and sends the welcome email. Already-subscribed addresses are left alone; unsubscribed ones are re-subscribed.
+
+Both endpoints are rate limited. The response is intentionally identical whether or not an address is already subscribed, so the endpoint cannot be used to enumerate the list.
+
+`/api/newsletter/send` is the webhook endpoint for new blog posts. It looks the post up in Sanity, renders the email, and sends a Resend broadcast to the audience. Each broadcast is named `Blog: <slug>`, which acts as an idempotency key so re-publishing a post never emails subscribers twice (it walks every page of broadcasts, not just the first 100).
+
+`/api/webhooks/resend` receives Resend events (Svix-signed). Hard bounces and complaints mark the contact as unsubscribed.
 
 - **Preview without sending**: `POST /api/newsletter/send?dryRun=1` with the webhook header and a body like `{ "slug": "<post-slug>" }` returns the rendered subject, HTML, and text instead of sending.
-- **Env vars**: `RESEND_API_KEY`, `NEWSLETTER_FROM` (sender, defaults to `Hollali Kelvin <onboarding@resend.dev>`), `SANITY_REVALIDATE_SECRET`.
-- **Double opt-in** can be enabled for the audience in the Resend dashboard.
+- **Resend webhook setup**: in Resend, add a webhook for `email.bounced` and `email.complained` pointing at `https://<your-domain>/api/webhooks/resend`, then put its signing secret (`whsec_...`) in `RESEND_WEBHOOK_SECRET`.
+- **Env vars**: `RESEND_API_KEY`, `NEWSLETTER_FROM`, `NEWSLETTER_CONFIRM_SECRET`, `RESEND_WEBHOOK_SECRET`, `SANITY_REVALIDATE_SECRET`, and optionally `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` (shared rate limiting) and `SENTRY_DSN` (error reporting).
+- Email templates live in `src/emails/terminal-email.tsx` (React Email).
 
 ### Styling
 
@@ -220,7 +229,7 @@ The contact form (`/api/contact`) and newsletter (`/api/newsletter`) send email 
 
 ### SEO & Meta
 
-Page metadata is defined with Next.js `metadata` exports in `src/app/layout.tsx` and each page. Set `NEXT_PUBLIC_SITE_URL` for canonical URLs, the sitemap, and the RSS feed.
+Page metadata is defined with Next.js `metadata` exports in `src/app/layout.tsx` and each page. Set `NEXT_PUBLIC_SITE_URL` for canonical URLs, the sitemap, the RSS feed, and newsletter confirmation links.
 
 Open Graph / Twitter card images are rendered on demand by `/api/og` (`?title=` customizes the text), which is referenced from the root metadata and blog post metadata.
 
@@ -253,7 +262,9 @@ Sanity API routes send `Cache-Control: no-store`, so client-side refreshes alway
 | `npm start`          | Start production server   |
 | `npm run lint`       | Run ESLint                |
 | `npm run type-check` | Run TypeScript checks     |
-| `npm test`           | Run Playwright tests (smoke + carousel) |
+| `npm test`           | Run unit tests + Playwright tests |
+| `npm run test:unit`  | Run Vitest unit tests     |
+| `npm run test:e2e`   | Run Playwright tests (smoke + carousel) |
 
 ---
 
@@ -276,7 +287,8 @@ One-time setup:
    - `NEXT_PUBLIC_SANITY_DATASET`
    - `NEXT_PUBLIC_SITE_URL`
    - `SANITY_REVALIDATE_SECRET` (must match the Sanity webhook header)
-   - `RESEND_API_KEY`, `CONTACT_EMAIL`, and `NEWSLETTER_FROM` (optional, for the contact form and newsletter)
+   - `RESEND_API_KEY`, `CONTACT_EMAIL`, `NEWSLETTER_FROM`, `NEWSLETTER_CONFIRM_SECRET`, and `RESEND_WEBHOOK_SECRET` (for the contact form and newsletter)
+   - optional: `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`, `SENTRY_DSN`
 
 ### Vercel
 

@@ -105,7 +105,7 @@ export default function Newsletter() {
 
           {status === "success" && (
             <p className="text-[10px] text-[var(--terminal-accent)] mt-3 font-mono">
-              {">"} subscribed — welcome aboard!
+              {">"} subscribed (pending) — check your inbox to confirm!
             </p>
           )}
           {status === "error" && (

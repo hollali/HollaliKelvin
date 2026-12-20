@@ -387,7 +387,7 @@ export default function ProjectPhone({ project }: ProjectPhoneProps) {
   return (
     <motion.div
       className="relative flex justify-center [perspective:1000px]"
-      initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 36 }}
+      initial={{ opacity: 0, y: 36 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-80px' }}
       transition={{ duration: 0.6, ease: 'easeOut' }}
@@ -403,8 +403,8 @@ export default function ProjectPhone({ project }: ProjectPhoneProps) {
       <motion.div
         className="relative"
         style={{
-          rotateX: reduceMotion ? 0 : rotateX,
-          rotateY: reduceMotion ? 0 : rotateY,
+          rotateX,
+          rotateY,
           transformPerspective: 1000,
         }}
       >
@@ -443,6 +443,7 @@ export default function ProjectPhone({ project }: ProjectPhoneProps) {
                       alt=""
                       fill
                       unoptimized
+                      loading="eager"
                       className="object-cover brightness-[0.6]"
                       sizes="(max-width: 768px) 200px, 260px"
                     />
@@ -556,6 +557,7 @@ export default function ProjectPhone({ project }: ProjectPhoneProps) {
                       alt=""
                       fill
                       unoptimized
+                      loading="eager"
                       className="object-cover brightness-[0.55]"
                       sizes="(max-width: 768px) 200px, 260px"
                     />

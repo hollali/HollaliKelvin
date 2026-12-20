@@ -1,4 +1,7 @@
 import { Resend } from 'resend'
+import { ConfirmEmail, WelcomeEmail } from '@/emails/terminal-email'
+import { renderEmail } from './email'
+import { reportError } from './report-error'
 
 export const AUDIENCE_NAME = 'Portfolio Subscribers'
 
@@ -13,59 +16,72 @@ export function getResend() {
 }
 
 export async function getOrCreateAudienceId(resend: Resend): Promise<string | null> {
-  const list = await resend.audiences.list()
-  const existing = list.data?.data?.find((audience) => audience.name === AUDIENCE_NAME)?.id
-  if (existing) return existing
+  let after: string | undefined
+
+  // Walk every page so an existing audience is never missed once you have
+  // more than one page of them.
+  do {
+    const list = await resend.audiences.list(
+      after ? { limit: 100, after } : { limit: 100 }
+    )
+    const page = list.data
+    const existing = page?.data?.find((audience) => audience.name === AUDIENCE_NAME)?.id
+    if (existing) return existing
+    after = page?.has_more ? page.data.at(-1)?.id : undefined
+  } while (after)
 
   const created = await resend.audiences.create({ name: AUDIENCE_NAME })
   return created.data?.id ?? null
 }
 
-export function escapeHtml(value: string) {
-  return value
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-    .replaceAll("'", '&#39;')
-}
-
 export async function sendWelcomeEmail(resend: Resend, email: string) {
   try {
+    const { html, text } = await renderEmail(WelcomeEmail({ siteUrl: SITE_URL }))
     const result = await resend.emails.send({
       from: NEWSLETTER_FROM,
       to: email,
       subject: 'Subscribed — welcome aboard',
-      text: [
-        '$ ./subscribe --newsletter',
-        '',
-        '> subscribed — welcome aboard!',
-        '',
-        "Thanks for subscribing to Hollali Kelvin's newsletter. You'll get occasional updates on projects, blog posts, and tech insights.",
-        '',
-        `# one email per month · unsubscribe anytime · ${SITE_URL}`,
-      ].join('\n'),
-      html: `
-        <div style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; background: #0b0b0f; color: #e6e6e6; padding: 32px; border-radius: 12px;">
-          <p style="color: #22c55e; margin: 0 0 16px;">$ ./subscribe --newsletter</p>
-          <p style="margin: 0 0 16px;">&gt; subscribed — welcome aboard!</p>
-          <p style="margin: 0 0 16px; line-height: 1.6;">
-            Thanks for subscribing to Hollali Kelvin's newsletter. You'll get occasional updates on
-            projects, blog posts, and tech insights.
-          </p>
-          <p style="font-size: 12px; color: #8b8b8b; margin: 24px 0 0;">
-            # one email per month · unsubscribe anytime ·
-            <a href="${SITE_URL}" style="color: #22c55e;">${SITE_URL}</a>
-          </p>
-        </div>
-      `.trim(),
+      html,
+      text,
     })
 
     if (result.error) {
-      console.error('Welcome email failed:', result.error)
+      await reportError(new Error(result.error.message), {
+        scope: 'welcome-email',
+        email,
+        resendError: result.error,
+      })
     }
   } catch (err) {
     // A failed welcome email should never block the subscription itself.
-    console.error('Welcome email failed:', err)
+    await reportError(err, { scope: 'welcome-email', email })
+  }
+}
+
+export async function sendConfirmEmail(resend: Resend, email: string, confirmUrl: string) {
+  try {
+    const { html, text } = await renderEmail(
+      ConfirmEmail({ email, confirmUrl, siteUrl: SITE_URL })
+    )
+    const result = await resend.emails.send({
+      from: NEWSLETTER_FROM,
+      to: email,
+      subject: 'Confirm your newsletter subscription',
+      html,
+      text,
+    })
+
+    if (result.error) {
+      await reportError(new Error(result.error.message), {
+        scope: 'confirm-email',
+        email,
+        resendError: result.error,
+      })
+      return false
+    }
+    return true
+  } catch (err) {
+    await reportError(err, { scope: 'confirm-email', email })
+    return false
   }
 }
