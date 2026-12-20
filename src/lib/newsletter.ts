@@ -11,6 +11,13 @@ export const NEWSLETTER_FROM =
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || 'https://hollali.dev'
 
+export function confirmUrlFor(token: string): string {
+  return new URL(
+    `/api/newsletter/confirm?token=${encodeURIComponent(token)}`,
+    SITE_URL
+  ).toString()
+}
+
 export function getResend() {
   return process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null
 }

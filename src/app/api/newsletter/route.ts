@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import {
-  SITE_URL,
+  confirmUrlFor,
   getOrCreateAudienceId,
   getResend,
   sendConfirmEmail,
@@ -68,10 +68,7 @@ export async function POST(request: Request) {
         )
       }
 
-      const confirmUrl = new URL(
-        `/api/newsletter/confirm?token=${encodeURIComponent(token)}`,
-        SITE_URL
-      ).toString()
+      const confirmUrl = confirmUrlFor(token)
 
       const sent = await sendConfirmEmail(resend, email, confirmUrl)
       if (!sent) {
